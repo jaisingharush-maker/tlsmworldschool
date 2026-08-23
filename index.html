@@ -123,7 +123,9 @@
         <h2 class="text-xl font-black uppercase text-slate-800 mb-4">DEAR TLSM WORLD SCHOOL MANAGEMENT,</h2>
         
         <p class="text-[12px] text-slate-700 font-bold mb-6 leading-relaxed">
-            This correspondence serves as a formal notification that your gratuitous service plan terminated on August 14, 2026, at 9:45 AM. To avert any operational disruptions and reinstate your unfettered access to our platform, Please contact AARAV ED-TECH to process an agreement.<br><br>
+            ​We hope you have enjoyed the seamless digital experience provided by Aarav Tech-Hub. Your complimentary(FREE) access period has now concluded.
+​The portal has been temporarily locked to safeguard your school's data. To unlock the dashboard and resume full administrative and student features, please click on the 'YES, I AGREE' button below to generate and sign your  Service Agreement and proceed with the subscription payment If you have any query please contact on given email-id.
+​We look forward to our continued partnership<br><br>
             Contact e-mail: <a href="mailto:supportaaravedtech@gmail.com" class="text-blue-600 hover:text-blue-800 underline text-[13px] font-black tracking-wide">supportaaravedtech@gmail.com</a>
         </p>
       
@@ -147,19 +149,30 @@
             <div class="md:col-span-2"><label class="text-[10px] font-black text-slate-500 uppercase tracking-wide">Official Email *</label><input type="email" id="agr-email" class="publisher-input !m-0 font-bold" placeholder="school@gmail.com"></div>
             
             <div class="md:col-span-2 bg-blue-50 p-4 rounded-xl border border-blue-200 mt-2">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="text-[10px] font-black text-blue-800 uppercase tracking-wide mb-1 block">Select Renewal Plan *</label>
-                        <select id="agr-plan" onchange="window.updateAgreementAmount()" class="publisher-input !m-0 font-black text-slate-800 cursor-pointer border-blue-300">
-                            <option value="">-- Choose a Plan --</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-black text-emerald-800 uppercase tracking-wide mb-1 block">Payable Amount (₹) *</label>
-                        <input type="text" id="agr-amount" class="publisher-input !m-0 font-black text-emerald-700 bg-emerald-100 text-lg border-emerald-300" readonly placeholder="₹ 0">
-                    </div>
-                </div>
-            </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+            <label class="text-[10px] font-black text-blue-800 uppercase tracking-wide mb-1 block">Select Renewal Plan *</label>
+            <select id="agr-plan" onchange="window.updateAgreementAmount()" class="publisher-input !m-0 font-black text-slate-800 cursor-pointer border-blue-300">
+                <option value="">-- Choose a Plan --</option>
+            </select>
+        </div>
+        <div>
+            <label class="text-[10px] font-black text-emerald-800 uppercase tracking-wide mb-1 block">Payable Amount (₹) *</label>
+            <input type="text" id="agr-amount" class="publisher-input !m-0 font-black text-emerald-700 bg-emerald-100 text-lg border-emerald-300" readonly placeholder="₹ 0">
+        </div>
+    </div>
+    
+    <!-- 🔥 NAYA: Beautiful Plan Features Container 🔥 -->
+    <div id="plan-features-container" class="hidden mt-4 pt-4 border-t border-blue-200 transition-all">
+        <h4 class="text-[10px] font-black text-blue-900 uppercase tracking-widest mb-3 flex items-center">
+            <i class="fas fa-star text-yellow-500 mr-2 text-lg"></i> Plan Features Included:
+        </h4>
+        <ul id="plan-features-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-bold text-slate-700">
+            <!-- Features dynamically yahan aayenge -->
+        </ul>
+    </div>
+</div>
+
         </div>
         
         <div class="mb-5">
@@ -7942,57 +7955,190 @@ window.printTrackingReport = () => {
     let appRenewalPlans = [];
 
 // Admin Setup & Fetching
-window.addRenewalPlanInput = (name = '', price = '') => {
+// 1. Admin Add Plan Box
+// 1. Admin Add Plan Box (With Textarea for Categories)
+window.addRenewalPlanInput = (name = '', price = '', features = '') => {
     const container = document.getElementById("renewal-plan-inputs"); 
     const div = document.createElement('div');
-    div.className = "flex gap-2 renewal-row bg-white p-2 rounded-xl border border-emerald-200 shadow-sm"; 
+    div.className = "flex flex-col gap-2 renewal-row bg-white p-3 rounded-xl border border-emerald-200 shadow-sm mb-2"; 
     div.innerHTML = `
-        <input class="r-name publisher-input !m-0 border-emerald-300 font-bold" placeholder="Plan Name (e.g. Server Renewal - 100 Days)" value="${name}"> 
-        <input class="r-price publisher-input !m-0 border-emerald-300 font-bold w-1/3 text-emerald-700" placeholder="Price (e.g. 5999)" value="${price}"> 
-        <button onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-700 hover:bg-red-50 px-3 rounded-lg transition-all"><i class="fas fa-trash"></i></button>
+        <div class="flex gap-2">
+            <input class="r-name publisher-input !m-0 border-emerald-300 font-bold flex-1" placeholder="Plan Name (e.g. 1 Year)" value="${name}"> 
+            <input class="r-price publisher-input !m-0 border-emerald-300 font-bold w-1/3 text-emerald-700" placeholder="Price (e.g. 9999)" value="${price}"> 
+            <button onclick="this.parentElement.parentElement.remove()" class="text-red-500 hover:text-red-700 hover:bg-red-50 px-3 rounded-lg transition-all"><i class="fas fa-trash"></i></button>
+        </div>
+        <textarea class="r-features publisher-input !m-0 border-emerald-300 text-[10px] font-bold h-20" placeholder="Format -> Category: Feature 1, Feature 2&#10;Example:&#10;Academics: CBT Test, Live Result&#10;Support: 24/7 Chat">${features}</textarea>
     `;
     if(container) container.appendChild(div);
 };
 
+// 2. Safe Save Logic (With Empty Box Warning)
 window.saveRenewalPlans = async () => {
-    let renewalPlans = []; 
-    document.querySelectorAll('.renewal-row').forEach(row => {
-        const n = row.querySelector('.r-name').value.trim(); 
-        const p = row.querySelector('.r-price').value.trim();
-        if(n && p) renewalPlans.push({ name: n, price: p });
-    });
-    await setDoc(doc(db,"settings","app"), { renewalPlans }, {merge:true}); 
-    alert("Renewal Plans Saved Successfully! Dropdown is now updated."); 
-    loadSettings();
-};
-
-// Override loadSettings logic to fetch plans
-const originalLoadSettings = window.loadSettings;
-window.loadSettings = async () => {
-    await originalLoadSettings();
-    const s = await getDoc(doc(db,"settings","app"));   
-    if(s.exists()) {
-        const data = s.data();
-        appRenewalPlans = data.renewalPlans || [];
-        const rpi = document.getElementById("renewal-plan-inputs"); 
-        if(rpi) {
-            rpi.innerHTML = "";
-            appRenewalPlans.forEach(p => window.addRenewalPlanInput(p.name, p.price));
+    try {
+        const btn = event ? event.target : null;
+        const oldText = btn ? btn.innerHTML : "SAVE RENEWAL PLANS";
+        if (btn) {
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> SAVING...`;
+            btn.disabled = true;
+        }
+        
+        let renewalPlans = [];
+        
+        // Saare naye aur purane '.renewal-row' dhundhna
+        const rows = document.querySelectorAll('#renewal-plan-inputs .renewal-row');
+        
+        rows.forEach(row => {
+            const nameInput = row.querySelector('.r-name');
+            const priceInput = row.querySelector('.r-price');
+            const featureInput = row.querySelector('.r-features');
+            
+            const n = nameInput ? nameInput.value.trim() : '';
+            const p = priceInput ? priceInput.value.trim() : '';
+            const f = featureInput ? featureInput.value.trim() : '';
+            
+            // Agar Plan Name aur Price dono likha hai tabhi list me dalo
+            if (n !== '' && p !== '') {
+                renewalPlans.push({ name: n, price: p, features: f });
+            }
+        });
+        
+        // 🔥 Agar box banaya par usme kuch likha nahi, toh user ko rok do
+        if (renewalPlans.length === 0 && rows.length > 0) {
+            alert("⚠️ WARNING: Aapne Plan ka dabba add kiya hai par Name ya Price khali hai. Pura fill kijiye!");
+            if (btn) { btn.innerHTML = oldText;
+                btn.disabled = false; }
+            return;
+        }
+        
+        // Database me bhejna (Aapke Self-Healing Engine ke sath)
+        const { db, doc, setDoc } = await getFb();
+        await setDoc(doc(db, "settings", "app"), { renewalPlans }, { merge: true });
+        
+        if (btn) {
+            btn.innerHTML = oldText;
+            btn.disabled = false;
+        }
+        
+        // Kitne plan save hue wo exactly batayega
+        alert(`✅ Success! ${renewalPlans.length} Plans successfully saved to database.`);
+        loadSettings();
+        
+    } catch (error) {
+        console.error("Save Error:", error);
+        alert("Error saving plans: " + error.message);
+        if (event && event.target) {
+            event.target.innerHTML = `SAVE RENEWAL PLANS`;
+            event.target.disabled = false;
         }
     }
 };
 
+// 3. Admin Load Override Update
+const originalLoadSettings = window.loadSettings;
+window.loadSettings = async () => {
+    await originalLoadSettings();
+    try {
+        const { db, doc, getDoc } = await getFb();
+        const s = await getDoc(doc(db, "settings", "app"));
+        if (s.exists()) {
+            const data = s.data();
+            appRenewalPlans = data.renewalPlans || [];
+            const rpi = document.getElementById("renewal-plan-inputs");
+            if (rpi) {
+                rpi.innerHTML = "";
+                appRenewalPlans.forEach(p => window.addRenewalPlanInput(p.name, p.price, p.features || ''));
+            }
+        }
+    } catch (e) {
+        console.error("Load settings error:", e);
+    }
+};
+
 // Agreement Form UI Handlers
-window.openAgreementForm = () => {
+// Agreement Form UI Handlers
+// Agreement Form UI Handlers
+window.openAgreementForm = async () => {
     document.getElementById('lock-warning-box').classList.add('hidden');
     document.getElementById('agreement-form-box').classList.remove('hidden');
     
-    // Dropdown me admin wale plans dikhana
     const planSelect = document.getElementById('agr-plan');
-    planSelect.innerHTML = '<option value="">-- Choose a Plan --</option>';
-    appRenewalPlans.forEach(p => {
-        planSelect.innerHTML += `<option value="${p.price}" data-name="${p.name}">${p.name} - ₹${p.price}</option>`;
-    });
+    planSelect.innerHTML = '<option value="">⏳ Loading Plans...</option>';
+    document.getElementById('plan-features-container').classList.add('hidden');
+    document.getElementById('agr-amount').value = '';
+
+    try {
+        let firestoreDB = typeof db !== 'undefined' ? db : null;
+        let firestoreGetDoc = typeof getDoc !== 'undefined' ? getDoc : null;
+        let firestoreDoc = typeof doc !== 'undefined' ? doc : null;
+
+        if (typeof getFb === 'function') {
+            const fb = await getFb();
+            firestoreDB = fb.db; firestoreGetDoc = fb.getDoc; firestoreDoc = fb.doc;
+        }
+
+        const snap = await firestoreGetDoc(firestoreDoc(firestoreDB, "settings", "app"));
+        planSelect.innerHTML = '<option value="">-- Choose a Plan --</option>';
+        
+        if (snap.exists() && snap.data().renewalPlans && snap.data().renewalPlans.length > 0) {
+            const plans = snap.data().renewalPlans;
+            plans.forEach(p => {
+                // Line breaks (\n) ko HTML format me safe karna taaki data attribute me save ho sake
+                const featuresAttr = p.features ? p.features.replace(/"/g, '&quot;').replace(/\n/g, '&#10;') : '';
+                planSelect.innerHTML += `<option value="${p.price}" data-name="${p.name}" data-features="${featuresAttr}">${p.name} - ₹${p.price}</option>`;
+            });
+        } else {
+            planSelect.innerHTML = '<option value="">No Plans Available</option>';
+        }
+    } catch (error) { planSelect.innerHTML = '<option value="">Error Loading</option>'; }
+};
+
+window.updateAgreementAmount = () => {
+    const planSelect = document.getElementById('agr-plan');
+    const amtInput = document.getElementById('agr-amount');
+    const featuresContainer = document.getElementById('plan-features-container');
+    const featuresList = document.getElementById('plan-features-list');
+
+    amtInput.value = planSelect.value ? `₹ ${planSelect.value}` : '';
+
+    if (planSelect.selectedIndex > 0) {
+        const selectedOption = planSelect.options[planSelect.selectedIndex];
+        let featuresStr = selectedOption.getAttribute('data-features') || '';
+        featuresStr = featuresStr.replace(/&#10;/g, '\n'); // Wapas Asli lines me convert karna
+        
+        if (featuresStr.trim() !== '') {
+            featuresList.className = "flex flex-col gap-3 mt-2"; 
+            const lines = featuresStr.split('\n').filter(l => l.trim() !== '');
+            let html = '';
+            
+            lines.forEach(line => {
+                if(line.includes(':')) {
+                    const parts = line.split(':');
+                    const cat = parts[0].trim();
+                    const feats = parts[1].split(',').map(f => f.trim()).filter(f => f !== '');
+                    
+                    html += `
+                    <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+                        <h5 class="text-[10px] font-black text-blue-800 uppercase border-b border-blue-50 pb-1 mb-2 tracking-widest"><i class="fas fa-layer-group mr-1"></i>${cat}</h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-bold text-slate-700">
+                            ${feats.map(f => `<div class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> ${f}</div>`).join('')}
+                        </div>
+                    </div>`;
+                } else {
+                    html += `<div class="bg-white p-2 rounded-lg border border-slate-100 shadow-sm text-[11px] font-bold flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> ${line.trim()}</div>`;
+                }
+            });
+            
+            featuresList.innerHTML = html;
+            featuresContainer.classList.remove('hidden');
+            featuresContainer.classList.remove('animate-pop');
+            void featuresContainer.offsetWidth; 
+            featuresContainer.classList.add('animate-pop');
+        } else {
+            featuresContainer.classList.add('hidden');
+        }
+    } else {
+        featuresContainer.classList.add('hidden');
+    }
 };
 
 window.cancelAgreementForm = () => {
@@ -8000,12 +8146,11 @@ window.cancelAgreementForm = () => {
     document.getElementById('agreement-form-box').classList.add('hidden');
 };
 
-window.updateAgreementAmount = () => {
-    const planSelect = document.getElementById('agr-plan');
-    const amtInput = document.getElementById('agr-amount');
-    amtInput.value = planSelect.value ? `₹ ${planSelect.value}` : '';
-};
 
+// Main Submit Agreement & PDF / Email Generation
+// Main Submit Agreement & PDF / Email Generation
+// Main Submit Agreement & PDF / Email Generation
+// Main Submit Agreement & PDF / Email Generation
 // Main Submit Agreement & PDF / Email Generation
 window.submitAgreement = async () => {
     const aff = document.getElementById('agr-aff').value.trim();
@@ -8022,7 +8167,10 @@ window.submitAgreement = async () => {
         return;
     }
 
-    const planName = planSelect.options[planSelect.selectedIndex].getAttribute('data-name');
+    const selectedOption = planSelect.options[planSelect.selectedIndex];
+    const planName = selectedOption.getAttribute('data-name');
+    let featuresStr = selectedOption.getAttribute('data-features') || ''; 
+    featuresStr = featuresStr.replace(/&#10;/g, '\n'); 
     const price = planSelect.value;
     
     const btn = document.getElementById("btn-submit-agr");
@@ -8033,8 +8181,8 @@ window.submitAgreement = async () => {
     try {
         const agrId = `AGR_${Date.now()}`;
         const dateStr = new Date().toLocaleDateString('en-IN');
-        
-        // 1. Save directly to Firebase Database for Backup
+        const { db, doc, setDoc, Timestamp } = await getFb();
+
         await setDoc(doc(db, "school_agreements", agrId), {
             schoolName: "TLSM WORLD SCHOOL",
             affiliationNo: aff, schoolCode: code, contactPerson: person, designation: desig,
@@ -8042,112 +8190,168 @@ window.submitAgreement = async () => {
             remarks: remarks, timestamp: Timestamp.now(), status: "PENDING_PAYMENT"
         });
 
-        // 2. Beautiful PDF Generation for School (User)
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF("p", "mm", "a4");
         
-        pdf.setDrawColor(30, 58, 138); pdf.setLineWidth(1); pdf.rect(5, 5, 200, 287); // Border
+        // ================= PAGE 1 (AGREEMENT DETAILS) =================
+        pdf.setDrawColor(30, 58, 138); pdf.setLineWidth(1); pdf.rect(5, 5, 200, 287); 
         
         pdf.setFont("helvetica", "bold"); pdf.setFontSize(22); pdf.setTextColor(30, 58, 138); 
-        pdf.text("SERVICE RENEWAL AGREEMENT", 105, 25, { align: "center" });
-        
+        pdf.text("SERVICE RENEWAL AGREEMENT", 105, 22, { align: "center" });
         pdf.setFontSize(10); pdf.setTextColor(100, 116, 139);
-        pdf.text(`ISSUED BY: AARAV TECH-HUB (AJ VNS)`, 105, 32, { align: "center" });
-
-        pdf.setFontSize(11); pdf.setTextColor(0, 0, 0);
-        pdf.text(`Date: ${dateStr}`, 190, 45, { align: "right" });
-        pdf.text(`Agreement Ref No: ${agrId}`, 20, 45);
+        pdf.text(`ISSUED BY: AARAV TECH-HUB (AJ VNS)`, 105, 29, { align: "center" });
         
-        pdf.setDrawColor(200, 200, 200); pdf.line(20, 50, 190, 50);
+        pdf.setFontSize(11); pdf.setTextColor(0, 0, 0);
+        pdf.text(`Date: ${dateStr}`, 190, 40, { align: "right" });
+        pdf.text(`Agreement Ref No: ${agrId}`, 20, 40);
+        pdf.setDrawColor(200, 200, 200); pdf.line(20, 45, 190, 45);
         
         // Block 1: School Info
-        pdf.setFontSize(14); pdf.setFont("helvetica", "bold"); pdf.text("1. School Particulars", 20, 62);
+        pdf.setFontSize(14); pdf.setFont("helvetica", "bold"); pdf.text("1. School Particulars", 20, 55);
         pdf.setFontSize(11); pdf.setFont("helvetica", "normal");
-        pdf.text(`School Name : TLSM WORLD SCHOOL`, 25, 71);
-        pdf.text(`Affiliation No : ${aff}`, 25, 78);
-        pdf.text(`School Code  : ${code}`, 25, 85);
+        pdf.text(`School Name : TLSM WORLD SCHOOL`, 25, 63);
+        pdf.text(`Affiliation No : ${aff}`, 25, 69);
+        pdf.text(`School Code  : ${code}`, 25, 75);
 
         // Block 2: Authorised Person Info
-        pdf.setFontSize(14); pdf.setFont("helvetica", "bold"); pdf.text("2. Authorised Signatory", 20, 100);
+        pdf.setFontSize(14); pdf.setFont("helvetica", "bold"); pdf.text("2. Authorised Signatory", 20, 88);
         pdf.setFontSize(11); pdf.setFont("helvetica", "normal");
-        pdf.text(`Name       : ${person}`, 25, 109);
-        pdf.text(`Designation: ${desig}`, 25, 116);
-        pdf.text(`Phone No.  : ${phone}`, 25, 123);
-        pdf.text(`Email ID   : ${email}`, 25, 130);
+        pdf.text(`Name       : ${person}`, 25, 96);
+        pdf.text(`Designation: ${desig}`, 25, 102);
+        pdf.text(`Phone No.  : ${phone}`, 25, 108);
+        pdf.text(`Email ID   : ${email}`, 25, 114);
 
-        // Block 3: Plan Info
-        pdf.setFontSize(14); pdf.setFont("helvetica", "bold"); pdf.text("3. Subscription Order Details", 20, 145);
-        pdf.setFontSize(11); pdf.setFont("helvetica", "normal");
-        pdf.text(`Selected Service Plan : ${planName}`, 25, 154);
-        pdf.setFont("helvetica", "bold"); pdf.setTextColor(4, 120, 87);
-        pdf.text(`Total Payable Amount  : Rs. ${price} /-`, 25, 161);
-        pdf.setFont("helvetica", "normal"); pdf.setTextColor(0, 0, 0);
-        pdf.text(`Remarks / Add. Info   : ${remarks || 'N/A'}`, 25, 168);
-
-        pdf.setDrawColor(200, 200, 200); pdf.line(20, 180, 190, 180);
-
-        // Block 4: Terms
-        pdf.setFont("helvetica", "bold"); pdf.setFontSize(12); pdf.text("Terms & Declarations:", 20, 190);
-        pdf.setFont("helvetica", "normal"); pdf.setFontSize(10);
-        pdf.text("1. This document acts as an official agreement for the renewal of software, cloud server,", 20, 198);
-        pdf.text("   and technical support services provided by Aarav Tech-Hub.", 20, 203);
-        pdf.text("2. The services for the school app portal will resume automatically upon the realization", 20, 210);
-        pdf.text("   of the payable amount.", 20, 215);
-        pdf.text("3. This is an electronically generated document authorized by the user and does not", 20, 222);
-        pdf.text("   require a physical signature.", 20, 227);
-
-        // Signature Box
-        pdf.setFontSize(11); pdf.setFont("helvetica", "bold");
-        pdf.text(`e-Accepted By:`, 190, 255, { align: "right" });
+        // Remarks 
+        pdf.setFontSize(11); pdf.setTextColor(0, 0, 0); pdf.setFont("helvetica", "bold");
+        pdf.text(`Remarks / Add. Info   :`, 20, 130);
         pdf.setFont("helvetica", "normal");
-        pdf.text(`${person} (${desig})`, 190, 262, { align: "right" });
-        pdf.text(`On behalf of TLSM WORLD SCHOOL`, 190, 269, { align: "right" });
+        
+        let safeRemarks = remarks || 'N/A';
+        if (safeRemarks.length > 80) safeRemarks = safeRemarks.substring(0, 80) + '...'; 
+        pdf.text(`${safeRemarks}`, 65, 130);
 
-        // Auto Download to User Device
-        pdf.save(`Renewal_Agreement_${dateStr.replace(/\//g, '-')}.pdf`);
+        let lineY = 142;
+        pdf.setDrawColor(200, 200, 200); pdf.line(20, lineY, 190, lineY);
 
-        // 3. Email to Admin Logic
-        const emailParams = {
-            to_email: "supportaaravedtech@gmail.com", // Aapka official email
-            from_name: person,
-            message: `URGENT: NEW RENEWAL AGREEMENT RECEIVED!
-            
-Agreement ID: ${agrId}
-School: TLSM WORLD SCHOOL
-Affiliation No: ${aff}
-School Code: ${code}
+        let termY = lineY + 10;
+        
+        // 📝 TERMS (LEFT SIDE)
+        pdf.setFont("helvetica", "bold"); pdf.setFontSize(11); pdf.text("Terms & Declarations:", 20, termY);
+        pdf.setFont("helvetica", "normal"); pdf.setFontSize(9);
+        
+        pdf.text("1. This document acts as an official agreement for the renewal of software,", 20, termY + 7);
+        pdf.text("   cloud server, and technical support services by Aarav Tech-Hub.", 20, termY + 11.5);
+        pdf.text("2. The services for the school app portal will resume automatically upon", 20, termY + 18.5);
+        pdf.text("   the realization of the payable amount.", 20, termY + 23);
+        pdf.text("3. This is an electronically generated document authorized by the user", 20, termY + 30);
+        pdf.text("   and does not require a physical signature.", 20, termY + 34.5);
+        pdf.setFont("helvetica", "bold"); pdf.setTextColor(30, 58, 138); 
+        pdf.text("4. Please refer to PAGE 2 (ANNEXURE A) for Subscription Plan details.", 20, termY + 41.5);
 
---- SIGNATORY DETAILS ---
-Name: ${person}
-Designation: ${desig}
-Phone: ${phone}
-Email: ${email}
+        // ✍️ SIGNATURE (RIGHT SIDE - PARALLEL TO TERMS) 
+        pdf.setTextColor(0, 0, 0); 
+        pdf.setFontSize(10); pdf.setFont("helvetica", "bold");
+        pdf.text(`e-Accepted By:`, 190, termY + 12, { align: "right" });
+        pdf.setFont("helvetica", "normal");
+        pdf.text(`${person} (${desig})`, 190, termY + 18, { align: "right" });
+        pdf.text(`On behalf of TLSM WORLD SCHOOL`, 190, termY + 24, { align: "right" });
 
---- SUBSCRIPTION ORDER ---
-Selected Plan: ${planName}
-Amount to be Paid: Rs. ${price}
-Remarks: ${remarks}
+        // 🔥 NINJA MODE: Hidden Legal Warning (Bottom Left Page 1) 🔥
+        pdf.setFontSize(4.5); 
+        pdf.setTextColor(225, 225, 225); 
+        let hiddenY = 275;
+        pdf.text("The features, design layout, database architecture, and operational workflows presented in this software are the sole proprietary assets of Aarav Tech-Hub.", 20, hiddenY);
+        pdf.text("By evaluating or using this software, the School Management agrees NOT to reproduce, clone, or instruct any third-party ERP developers/vendors to replicate these", 20, hiddenY + 2.5);
+        pdf.text("specific features. Any attempt to reverse-engineer or copy our proprietary modules will be considered an infringement of Intellectual Property Rights and will", 20, hiddenY + 5);
+        pdf.text("lead to immediate legal action under the Indian Copyright Act, 1957.", 20, hiddenY + 7.5);
 
-Status: Agreement signed digitally. Pending Payment realization.`
+
+        // ================= PAGE 2 (PLAN FEATURES & VALIDITY) =================
+        pdf.addPage();
+        pdf.setDrawColor(30, 58, 138); pdf.setLineWidth(1); pdf.rect(5, 5, 200, 287); 
+
+        pdf.setFont("helvetica", "bold"); pdf.setFontSize(18); pdf.setTextColor(30, 58, 138); 
+        pdf.text("ANNEXURE A: PLAN FEATURES & DETAILS", 105, 22, { align: "center" });
+        pdf.setDrawColor(200, 200, 200); pdf.line(20, 28, 190, 28);
+        
+        pdf.setFontSize(12); pdf.setTextColor(0, 0, 0);
+        pdf.text(`Selected Service Plan : ${planName}`, 20, 38);
+        pdf.setTextColor(4, 120, 87);
+        pdf.text(`Total Payable Amount  : Rs. ${price} /-`, 20, 46);
+        pdf.setTextColor(234, 88, 12); // Orange highlight for Validity
+        pdf.text(`Plan Validity Period  : 1 Year (12 Months)`, 20, 54);
+
+        pdf.setFontSize(13); pdf.setTextColor(0, 0, 0);
+        pdf.text(`Plan Features Included:`, 20, 68);
+
+        let featureY = 76;
+
+        // 🔥 SMART AUTO-PAGE BREAK ENGINE (In case features overflow Page 2) 🔥
+        const checkPageBreak = () => {
+            if (featureY > 275) {
+                pdf.addPage();
+                pdf.setDrawColor(30, 58, 138); pdf.setLineWidth(1); pdf.rect(5, 5, 200, 287);
+                featureY = 20; 
+            }
         };
 
-        try {
-            await emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", emailParams);
-        } catch(emailErr) {
-            console.warn("Email alert missed, but Database saved.", emailErr);
+        if (featuresStr && featuresStr.trim() !== '') {
+            const lines = featuresStr.split('\n').filter(l => l.trim() !== '');
+            lines.forEach(line => {
+                checkPageBreak();
+                
+                if(line.includes(':')) {
+                    const parts = line.split(':');
+                    const cat = parts[0].trim();
+                    const feats = parts[1].split(',').map(f => f.trim()).filter(f => f !== '');
+                    
+                    pdf.setFontSize(11); pdf.setFont("helvetica", "bold"); pdf.setTextColor(30, 58, 138); 
+                    pdf.text(cat.toUpperCase(), 25, featureY);
+                    featureY += 6;
+                    
+                    pdf.setFontSize(10); pdf.setFont("helvetica", "normal"); pdf.setTextColor(71, 85, 105);
+                    feats.forEach(f => {
+                        checkPageBreak();
+                        pdf.text(`•  ${f}`, 30, featureY);
+                        featureY += 5;
+                    });
+                    featureY += 3; 
+                } else {
+                    pdf.setFontSize(10); pdf.setFont("helvetica", "normal"); pdf.setTextColor(71, 85, 105);
+                    pdf.text(`•  ${line.trim()}`, 30, featureY);
+                    featureY += 5;
+                }
+            });
+        } else {
+            pdf.setFontSize(10); pdf.setFont("helvetica", "normal"); pdf.setTextColor(71, 85, 105);
+            pdf.text(`•  Standard App Features Included`, 30, featureY);
         }
 
-        alert("Agreement Successfully Generated! A PDF copy has been downloaded to your device, and our team has been notified. We will contact you soon.");
+        // Final Save
+        pdf.save(`Renewal_Agreement_${dateStr.replace(/\//g, '-')}.pdf`);
+
+        const emailParams = {
+            to_email: "supportaaravedtech@gmail.com",
+            from_name: person,
+            message: `URGENT: NEW RENEWAL AGREEMENT RECEIVED!
+Agreement ID: ${agrId}
+Status: Pending Payment.`
+        };
+
+        try { if(typeof emailjs !== 'undefined') await emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", emailParams); } catch(e) {}
+
+        alert("Agreement Successfully Generated! PDF downloaded.");
         window.cancelAgreementForm();
         
     } catch(e) {
         console.error("Agreement error:", e);
-        alert("System encountered an error. Please try again.");
+        alert("Error: " + e.message);
     } finally {
         btn.innerHTML = oldHtml;
         btn.disabled = false;
     }
 };
+
 
 window.saveGlobalAnnouncement = async () => {
     const inputEl = document.getElementById("admin-announcement-input");
