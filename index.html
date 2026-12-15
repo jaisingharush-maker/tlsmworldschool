@@ -1,4 +1,4 @@
-    <!DOCTYPE html>  
+<!DOCTYPE html>  
 <html lang="en">  
 <head>    
 <meta charset="UTF-8">  
@@ -640,7 +640,8 @@
     <!-- 1. HERO AUTO-IMAGE SLIDER (5 SECONDS AUTO-SLIDE)          -->
     <!-- ========================================================= -->
     <div id="home-hero-slider" class="relative w-full overflow-hidden rounded-3xl border border-slate-200 shadow-lg bg-slate-900 select-none">
-        <div id="home-slider-track" class="relative w-full h-44 sm:h-64 md:h-72 overflow-hidden">
+        <div id="home-slider-track" class="relative w-full h-56 sm:h-72 md:h-80 overflow-hidden bg-slate-950">
+
             <!-- Default Fallback Slide (Replaced automatically when Admin adds slides) -->
             <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-gradient-to-r from-indigo-950 via-blue-900 to-slate-900 text-white">
                 <span class="bg-orange-500 text-white text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest mb-2">Welcome to TLSM World School</span>
@@ -755,6 +756,152 @@
         <!-- Hidden legacy container so old loadBooks() never dumps unfiltered list -->
         <div id="bookGrid" class="hidden"></div>
     </div>
+    
+        <!-- ========================================================= -->
+    <!-- 5. OUR GALLERY LAUNCHER CARD (OPENS FULL PHOTO GALLERY)   -->
+    <!-- ========================================================= -->
+    <div id="home-our-gallery-card" onclick="window.openOurGalleryModal()" class="glass border-2 border-indigo-200 hover:border-orange-400 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white shadow-lg cursor-pointer transition-all active:scale-[0.99] group">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-xl shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                    <i class="fas fa-images"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="bg-orange-500/90 text-white text-[8px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">Campus Memories</span>
+                        <span id="home-gallery-count-badge" class="bg-white/15 text-amber-300 text-[8px] font-black px-2 py-0.5 rounded-full uppercase">0 Photos</span>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-black uppercase tracking-wide mt-1 text-white">Our Gallery</h2>
+                    <p class="text-[10px] text-blue-200 font-medium">Tap here to explore photos of school events, celebrations &amp; campus activities.</p>
+                </div>
+            </div>
+            <div class="bg-white/15 group-hover:bg-amber-400 group-hover:text-slate-950 text-white px-4 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all whitespace-nowrap self-start sm:self-center flex items-center gap-1.5">
+                <span>View All Photos</span>
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 6. WALL OF FAME (SCHOOL TOPPERS & RANKERS SHOWCASE)       -->
+    <!-- ========================================================= -->
+    <div id="home-wall-of-fame-section" class="glass border-2 border-amber-200 bg-gradient-to-br from-amber-50/70 via-white to-orange-50/50">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/80 pb-3 mb-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-base shadow shrink-0">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-black text-slate-900 uppercase tracking-wide">Wall of Fame — Star Toppers</h2>
+                    <p class="text-[10px] font-bold text-slate-500">Celebrating Academic Excellence &amp; Scholarship Rankers of TLSM World School</p>
+                </div>
+            </div>
+            <span class="bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full text-[9px] font-black uppercase self-start sm:self-center">
+                <i class="fas fa-star text-orange-500 mr-1"></i> Hall of Pride
+            </span>
+        </div>
+
+        <div id="home-wall-of-fame-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="col-span-full bg-white/80 border border-dashed border-amber-300 rounded-2xl p-5 text-center">
+                <i class="fas fa-medal text-2xl text-amber-500 mb-1.5"></i>
+                <p class="text-xs font-black text-slate-700 uppercase">Toppers List Updating Soon</p>
+                <p class="text-[10px] font-bold text-slate-500 mt-0.5">Add school toppers &amp; rankers from Developer Tools &rarr; Wall of Fame.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 7. SMART CAMPUS & FACILITIES SHOWCASE LAUNCHER CARD       -->
+    <!-- ========================================================= -->
+    <div id="home-smart-campus-card" onclick="window.openSmartCampusModal()" class="glass border-2 border-sky-200 hover:border-blue-500 bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 text-white shadow-lg cursor-pointer transition-all active:scale-[0.99] group">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-xl shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[8px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">Infrastructure &amp; Labs</span>
+                        <span id="home-campus-count-badge" class="bg-amber-400 text-slate-950 text-[8px] font-black px-2 py-0.5 rounded-full uppercase">0 Facilities</span>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-black uppercase tracking-wide mt-1 text-white">Smart Campus &amp; Facilities Showcase</h2>
+                    <p class="text-[10px] text-blue-200 font-medium">Explore our Smart Classrooms, Science &amp; Computer Labs, Library &amp; Transport.</p>
+                </div>
+            </div>
+            <div class="bg-white/15 group-hover:bg-sky-400 group-hover:text-slate-950 text-white px-4 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all whitespace-nowrap self-start sm:self-center flex items-center gap-1.5">
+                <span>Explore Campus</span>
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+    </div>
+
+  <!-- ========================================================= -->
+  <!-- PROFESSIONAL SCHOOL & DEVELOPER FOOTER (BOTTOM OF APP)    -->
+  <!-- ========================================================= -->
+  <footer class="mt-8 mb-4 rounded-3xl overflow-hidden shadow-xl border-2 border-amber-400/50 bg-gradient-to-br from-[#071952] via-blue-950 to-slate-950 text-white">
+      <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 border-b border-white/10">
+          
+          <!-- Column 1: School Identity -->
+          <div class="md:col-span-5 space-y-2.5">
+              <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-full bg-white p-1 border-2 border-amber-400 shrink-0 flex items-center justify-center shadow">
+                      <img src="https://i.postimg.cc/hjTFV5Hk/Screenshot-2026-0526-080731.png" alt="TLSM World School" class="w-full h-full object-contain rounded-full">
+                  </div>
+                  <div>
+                      <h3 class="text-sm sm:text-base font-black uppercase tracking-wide text-amber-300 leading-tight">TLSM WORLD SCHOOL</h3>
+                      <p class="text-[10px] font-bold text-blue-200">Affiliated to CBSE, New Delhi Upto +2 Level</p>
+                  </div>
+              </div>
+              <p class="text-[10px] text-slate-300 leading-relaxed font-medium">
+                  Empowering students with modern digital learning, disciplined environment, and holistic growth. <span class="text-amber-300 italic font-semibold">"Sapno ko Udaan, Bhavishya ko Pehchan!"</span>
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1 text-[9px] font-black uppercase">
+                  <span class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg text-blue-100">Affiliation No: <b class="text-amber-300">331251</b></span>
+                  <span class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg text-blue-100">School Code: <b class="text-amber-300">67074</b></span>
+              </div>
+          </div>
+
+          <!-- Column 2: Quick Portal Navigation -->
+          <div class="md:col-span-3 space-y-2">
+              <h4 class="text-[11px] font-black uppercase tracking-wider text-amber-400 border-b border-white/10 pb-1.5">Quick Links</h4>
+              <ul class="space-y-1.5 text-[10px] font-bold text-blue-100">
+                  <li><button type="button" onclick="switchTab('library'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-amber-300 transition-colors flex items-center gap-1.5"><i class="fas fa-chevron-right text-[8px] text-orange-400"></i> Home &amp; E-Library</button></li>
+                  <li><button type="button" onclick="switchTab('results'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-amber-300 transition-colors flex items-center gap-1.5"><i class="fas fa-chevron-right text-[8px] text-orange-400"></i> Examination Results</button></li>
+                  <li><button type="button" onclick="window.openOurGalleryModal()" class="hover:text-amber-300 transition-colors flex items-center gap-1.5"><i class="fas fa-chevron-right text-[8px] text-orange-400"></i> Campus Event Gallery</button></li>
+                  <li><button type="button" onclick="window.openSmartCampusModal()" class="hover:text-amber-300 transition-colors flex items-center gap-1.5"><i class="fas fa-chevron-right text-[8px] text-orange-400"></i> Smart Campus &amp; Labs</button></li>
+              </ul>
+          </div>
+
+          <!-- Column 3: Campus Address & One-Tap Contact -->
+          <div class="md:col-span-4 space-y-2">
+              <h4 class="text-[11px] font-black uppercase tracking-wider text-amber-400 border-b border-white/10 pb-1.5">Campus &amp; Helpdesk</h4>
+              <p class="text-[10px] text-blue-100 font-semibold leading-relaxed">
+                  <i class="fas fa-map-marker-alt text-orange-400 mr-1.5"></i>Ganga Tola, Bihiya Road, Piro, Bhojpur (Bihar) - 802207
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                  <a href="tel:+919661651050" class="bg-white/10 hover:bg-amber-400 hover:text-slate-950 border border-white/15 px-3 py-1.5 rounded-xl text-[10px] font-black transition-all flex items-center gap-1.5">
+                      <i class="fas fa-phone-alt text-amber-400"></i> 9661651050
+                  </a>
+                  <a href="https://wa.me/919661651050" target="_blank" class="bg-emerald-600/80 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-[10px] font-black transition-all flex items-center gap-1.5">
+                      <i class="fab fa-whatsapp"></i> WhatsApp
+                  </a>
+              </div>
+              <p class="text-[9px] font-bold text-blue-200 pt-0.5">
+                  <i class="fas fa-envelope text-orange-400 mr-1.5"></i>asktlsmschool@gmail.com
+              </p>
+          </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Developer Strip -->
+      <div class="bg-black/35 px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[9px] sm:text-[10px]">
+          <span class="text-blue-200 font-semibold">&copy; 2026 TLSM World School, Piro. All Rights Reserved.</span>
+          <span class="font-bold text-slate-300">
+              Designed &amp; Engineered by <strong class="text-amber-400 font-black tracking-wide">AARAV ED-TECH</strong> &bull; <span class="text-blue-200">Aarav Jai Vishwanath Singh</span>
+          </span>
+      </div>
+  </footer>
+
 
   </div>
 
@@ -874,6 +1021,9 @@
                 <div onclick="showAdminSection('slider-mgmt')" id="sub-btn-slider-mgmt" class="admin-sub-tab text-indigo-700 w-full text-left flex items-center gap-2"><i class="fas fa-images w-3.5 text-center"></i> SLIDER MANAGEMENT</div>
                 <div onclick="showAdminSection('nvs-portal-ctrl')" id="sub-btn-nvs-portal-ctrl" class="admin-sub-tab text-amber-700 w-full text-left flex items-center gap-2"><i class="fas fa-award w-3.5 text-center"></i> SCHOLARSHIP PORTAL</div>
                 <div onclick="showAdminSection('library-mgmt')" id="sub-btn-library-mgmt" class="admin-sub-tab text-emerald-700 w-full text-left flex items-center gap-2"><i class="fas fa-book-open w-3.5 text-center"></i> LIBRARY MANAGEMENT</div>
+                <div onclick="showAdminSection('gallery-mgmt')" id="sub-btn-gallery-mgmt" class="admin-sub-tab text-purple-700 w-full text-left flex items-center gap-2"><i class="fas fa-camera w-3.5 text-center"></i> GALLERY MANAGEMENT</div>
+                                <div onclick="showAdminSection('wall-of-fame-mgmt')" id="sub-btn-wall-of-fame-mgmt" class="admin-sub-tab text-amber-700 w-full text-left flex items-center gap-2"><i class="fas fa-trophy w-3.5 text-center"></i> WALL OF FAME</div>
+                <div onclick="showAdminSection('campus-mgmt')" id="sub-btn-campus-mgmt" class="admin-sub-tab text-sky-700 w-full text-left flex items-center gap-2"><i class="fas fa-university w-3.5 text-center"></i> CAMPUS FACILITIES</div>
                 <div onclick="showAdminSection('login-mgmt')" id="sub-btn-login-mgmt" class="admin-sub-tab text-blue-800 w-full text-left flex items-center gap-2"><i class="fas fa-paint-brush w-3.5 text-center"></i> LOGIN PAGE SETTINGS</div>
                 <div onclick="showAdminSection('users')" id="sub-btn-users" class="admin-sub-tab w-full text-left flex items-center gap-2"><i class="fas fa-users w-3.5 text-center"></i> USERS</div>
                 <div onclick="showAdminSection('sub-admins')" id="sub-btn-sub-admins" class="admin-sub-tab text-red-600 w-full text-left flex items-center gap-2"><i class="fas fa-user-shield w-3.5 text-center"></i> MANAGE SUB-ADMINS</div>
@@ -1694,6 +1844,203 @@
         </div>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- DEV TOOL 5: SCHOOL EVENT GALLERY MANAGEMENT               -->
+    <!-- ========================================================= -->
+    <div id="sec-gallery-mgmt" class="admin-section hidden pb-20 max-w-4xl mx-auto space-y-4">
+        
+        <!-- Upload Event Photos Card -->
+        <div class="glass !p-5 border-2 border-purple-200">
+            <div class="flex items-center justify-between border-b border-purple-100 pb-3 mb-4">
+                <div>
+                    <h3 class="text-sm font-black text-purple-950 uppercase"><i class="fas fa-camera text-purple-600 mr-1.5"></i>Our Gallery — Event Photos Manager</h3>
+                    <p class="text-[9px] font-bold text-slate-500">Upload multiple event photos at once or paste image URLs. Photos remain hidden inside "Our Gallery" card on Home.</p>
+                </div>
+                <span class="bg-purple-50 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase">
+                    Total: <span id="admin-gallery-total-badge">0</span>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Event / Occasion Name *</label>
+                    <input type="text" id="gal-event-name-input" list="gal-existing-events-datalist" class="publisher-input !mb-0 font-black uppercase" placeholder="e.g. ANNUAL FUNCTION 2026, SPORTS DAY">
+                    <datalist id="gal-existing-events-datalist"></datalist>
+                </div>
+
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Photo Caption / Description (Optional)</label>
+                    <input type="text" id="gal-caption-input" class="publisher-input !mb-0 font-bold" placeholder="e.g. Prize distribution by Principal Sir">
+                </div>
+
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Option A: Select Multiple Photos from Gallery *</label>
+                    <input type="file" id="gal-multi-file-input" accept="image/*" multiple onchange="window.handleGalleryMultiFiles(event)" class="text-[10px] text-slate-600 w-full bg-slate-50 p-2 rounded-xl border border-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[9px] file:font-black file:bg-purple-700 file:text-white cursor-pointer">
+                </div>
+
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Option B: Or Paste Direct Image URL</label>
+                    <input type="text" id="gal-url-input" class="publisher-input !mb-0 font-bold" placeholder="https://i.postimg.cc/...">
+                </div>
+            </div>
+
+            <!-- Selected Files Preview Strip -->
+            <div id="gal-upload-preview-strip" class="hidden mb-3 p-3 bg-purple-50/70 rounded-2xl border border-purple-200">
+                <p id="gal-selected-count-text" class="text-[9px] font-black text-purple-900 uppercase mb-2">0 Photos Ready to Upload</p>
+                <div id="gal-preview-thumbs" class="flex gap-2 overflow-x-auto pb-1"></div>
+            </div>
+
+            <button type="button" id="btn-save-gallery-photos" onclick="window.saveGalleryPhotos()" class="w-full bg-purple-700 hover:bg-purple-800 text-white py-3.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-lg transition-all">
+                <i class="fas fa-cloud-upload-alt mr-1.5"></i> Publish Photos to Our Gallery
+            </button>
+        </div>
+
+        <!-- Manage Uploaded Photos Grid -->
+        <div class="glass !p-5 border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h4 class="text-xs font-black text-slate-800 uppercase"><i class="fas fa-photo-video text-orange-600 mr-1.5"></i>Manage Uploaded Photos</h4>
+                <select id="admin-gal-filter-select" onchange="window.renderAdminGalleryGrid()" class="publisher-input !mb-0 sm:w-56 text-[10px] font-black uppercase bg-white">
+                    <option value="ALL">ALL EVENTS</option>
+                </select>
+            </div>
+
+            <div id="admin-gallery-manage-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-[460px] overflow-y-auto pr-1">
+                <p class="col-span-full text-xs font-bold text-slate-400 text-center py-6">Loading gallery photos...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- DEV TOOL 6: WALL OF FAME (SCHOOL TOPPERS & RANKERS)       -->
+    <!-- ========================================================= -->
+    <div id="sec-wall-of-fame-mgmt" class="admin-section hidden pb-20 max-w-4xl mx-auto space-y-4">
+        <div class="glass !p-5 border-2 border-amber-300">
+            <div class="flex items-center justify-between border-b border-amber-100 pb-3 mb-4">
+                <div>
+                    <h3 class="text-sm font-black text-amber-900 uppercase"><i class="fas fa-trophy text-orange-600 mr-1.5"></i>Wall of Fame — Toppers &amp; Rankers Manager</h3>
+                    <p class="text-[9px] font-bold text-slate-500">Add school board toppers, class toppers, or Navratna scholarship rankers to Home Page.</p>
+                </div>
+                <span class="bg-amber-50 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase">
+                    Featured: <span id="admin-wof-count-badge">0</span>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-3">
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Student Name *</label>
+                    <input type="text" id="wof-name-input" class="publisher-input !mb-0 font-black uppercase" placeholder="e.g. AARAV KUMAR">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Class / Exam *</label>
+                    <input type="text" id="wof-class-input" class="publisher-input !mb-0 font-bold uppercase" placeholder="e.g. CLASS 10 CBSE or CLASS 9">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Score / Rank / Achievement *</label>
+                    <input type="text" id="wof-score-input" class="publisher-input !mb-0 font-black uppercase" placeholder="e.g. 96.4% or RANK #1 (100% SCHOLAR)">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Badge Title *</label>
+                    <input type="text" id="wof-badge-input" class="publisher-input !mb-0 font-bold uppercase" value="SCHOOL TOPPER" placeholder="e.g. DISTRICT TOPPER, GOLD MEDALIST">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Session / Year</label>
+                    <input type="text" id="wof-session-input" class="publisher-input !mb-0 font-bold" value="2026-27" placeholder="2026-27">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Display Priority (1 = First)</label>
+                    <input type="number" id="wof-order-input" class="publisher-input !mb-0 font-black text-center" value="1" min="1">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Option A: Upload Student Photo *</label>
+                    <input type="file" id="wof-photo-file" accept="image/*" onchange="window.handleWofPhotoFile(event)" class="text-[10px] text-slate-600 w-full bg-slate-50 p-2 rounded-xl border border-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[9px] file:font-black file:bg-amber-600 file:text-white cursor-pointer">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Option B: Or Photo URL</label>
+                    <input type="text" id="wof-photo-url" class="publisher-input !mb-0 font-bold" placeholder="https://i.postimg.cc/...">
+                </div>
+            </div>
+
+            <div id="wof-preview-box" class="hidden mb-3 p-2.5 bg-amber-50 rounded-2xl border border-amber-200 flex items-center gap-3">
+                <img id="wof-preview-img" src="" class="w-14 h-16 rounded-xl object-cover border border-amber-400">
+                <span class="text-[10px] font-black text-amber-900 uppercase">Student Photo Ready</span>
+            </div>
+
+            <button type="button" id="btn-save-wof" onclick="window.saveWallOfFameEntry()" class="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white py-3.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-lg transition-all">
+                <i class="fas fa-plus-circle mr-1.5"></i> Add Topper to Wall of Fame
+            </button>
+        </div>
+
+        <div class="glass !p-5 border border-slate-200">
+            <h4 class="text-xs font-black text-slate-800 uppercase mb-3"><i class="fas fa-award text-orange-600 mr-1.5"></i>Active Wall of Fame Toppers</h4>
+            <div id="admin-wof-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <p class="col-span-full text-xs font-bold text-slate-400 text-center py-4">Loading toppers...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- DEV TOOL 7: SMART CAMPUS & FACILITIES MANAGER             -->
+    <!-- ========================================================= -->
+    <div id="sec-campus-mgmt" class="admin-section hidden pb-20 max-w-4xl mx-auto space-y-4">
+        <div class="glass !p-5 border-2 border-sky-200">
+            <div class="flex items-center justify-between border-b border-sky-100 pb-3 mb-4">
+                <div>
+                    <h3 class="text-sm font-black text-blue-950 uppercase"><i class="fas fa-university text-sky-600 mr-1.5"></i>Smart Campus &amp; Facilities Manager</h3>
+                    <p class="text-[9px] font-bold text-slate-500">Add photos &amp; details of Computer Lab, Science Labs, Smart Classes, Library, Transport, etc.</p>
+                </div>
+                <span class="bg-sky-50 text-sky-900 border border-sky-200 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase">
+                    Total: <span id="admin-campus-count-badge">0</span>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Facility Category *</label>
+                    <input type="text" id="campus-cat-input" list="campus-cat-datalist" class="publisher-input !mb-0 font-black uppercase" placeholder="e.g. COMPUTER LAB, SCIENCE LAB, SMART CLASS, TRANSPORT">
+                    <datalist id="campus-cat-datalist">
+                        <option value="SMART CLASSROOMS">
+                        <option value="COMPUTER & ROBOTICS LAB">
+                        <option value="SCIENCE LABORATORIES">
+                        <option value="DIGITAL LIBRARY">
+                        <option value="SAFE BUS TRANSPORT">
+                        <option value="SPORTS & PLAYGROUND">
+                    </datalist>
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Facility Title *</label>
+                    <input type="text" id="campus-title-input" class="publisher-input !mb-0 font-bold uppercase" placeholder="e.g. High-Tech 40-PC Computer Lab">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Short Description *</label>
+                    <input type="text" id="campus-desc-input" class="publisher-input !mb-0 font-medium" placeholder="e.g. Equipped with high-speed internet, interactive smart boards, and practical training systems.">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Option A: Upload Facility Photo *</label>
+                    <input type="file" id="campus-photo-file" accept="image/*" onchange="window.handleCampusPhotoFile(event)" class="text-[10px] text-slate-600 w-full bg-slate-50 p-2 rounded-xl border border-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[9px] file:font-black file:bg-sky-600 file:text-white cursor-pointer">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Option B: Or Photo URL</label>
+                    <input type="text" id="campus-photo-url" class="publisher-input !mb-0 font-bold" placeholder="https://i.postimg.cc/...">
+                </div>
+            </div>
+
+            <div id="campus-preview-box" class="hidden mb-3 p-2 bg-sky-50 rounded-2xl border border-sky-200 text-center">
+                <img id="campus-preview-img" src="" class="max-h-36 mx-auto rounded-xl object-cover">
+            </div>
+
+            <button type="button" id="btn-save-campus" onclick="window.saveCampusFacility()" class="w-full bg-blue-900 hover:bg-blue-950 text-white py-3.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-lg transition-all">
+                <i class="fas fa-plus-circle mr-1.5"></i> Add Facility to Campus Showcase
+            </button>
+        </div>
+
+        <div class="glass !p-5 border border-slate-200">
+            <h4 class="text-xs font-black text-slate-800 uppercase mb-3"><i class="fas fa-building text-sky-600 mr-1.5"></i>Published Campus Facilities</h4>
+            <div id="admin-campus-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <p class="col-span-full text-xs font-bold text-slate-400 text-center py-4">Loading facilities...</p>
+            </div>
+        </div>
+    </div>
+
 
                    <div id="sec-sub-admins" class="admin-section hidden pb-20 max-w-2xl mx-auto">
         <div class="glass !p-5 border-2 border-orange-200 mb-6">
@@ -2159,6 +2506,103 @@
         </div>
       </div>
     </div>
+    
+    <!-- ========================================================= -->
+<!-- OUR GALLERY FULL-SCREEN COLLECTION MODAL                  -->
+<!-- ========================================================= -->
+<div id="our-gallery-modal" class="fs-modal !bg-slate-950/90 justify-center items-start p-2 sm:p-5 overflow-y-auto" style="z-index: 9500; display: none;">
+    <div class="bg-white rounded-3xl w-full max-w-5xl mx-auto my-2 sm:my-4 shadow-2xl overflow-hidden border-2 border-indigo-900">
+        
+        <!-- Sticky Top Header -->
+        <div class="bg-gradient-to-r from-blue-950 via-indigo-950 to-slate-900 text-white p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-blue-950 flex items-center justify-center text-lg shrink-0">
+                    <i class="fas fa-camera-retro"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm sm:text-base font-black uppercase tracking-wide text-amber-300">TLSM World School — Photo Gallery</h3>
+                    <p id="gallery-modal-subtitle" class="text-[10px] text-blue-200 font-semibold">All School Events &amp; Celebrations</p>
+                </div>
+            </div>
+            <button type="button" onclick="document.getElementById('our-gallery-modal').style.display='none'" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-red-600 text-white flex items-center justify-center transition-colors">
+                <i class="fas fa-times text-base"></i>
+            </button>
+        </div>
+
+        <!-- Event Filter Pills Bar -->
+        <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center gap-2 overflow-x-auto" id="gallery-event-filter-bar">
+            <button type="button" onclick="window.setGalleryEventFilter('ALL')" class="px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase bg-indigo-900 text-white whitespace-nowrap">All Events</button>
+        </div>
+
+        <!-- Photos Grid Container -->
+        <div class="p-4 sm:p-5 max-h-[75vh] overflow-y-auto">
+            <div id="our-gallery-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                <p class="col-span-full text-center text-xs font-bold text-slate-400 py-10">Loading school gallery...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FULL-SIZE PHOTO LIGHTBOX VIEWER -->
+<div id="gallery-lightbox-modal" class="fs-modal !bg-black/95 justify-center items-center p-3" style="z-index: 9800; display: none;">
+    <button type="button" onclick="document.getElementById('gallery-lightbox-modal').style.display='none'" class="fixed top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-red-600 text-white flex items-center justify-center z-30">
+        <i class="fas fa-times text-lg"></i>
+    </button>
+
+    <button type="button" onclick="window.navGalleryLightbox(-1)" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-amber-500 hover:text-slate-950 text-white flex items-center justify-center z-30">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <button type="button" onclick="window.navGalleryLightbox(1)" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-amber-500 hover:text-slate-950 text-white flex items-center justify-center z-30">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div class="max-w-4xl w-full mx-auto text-center space-y-3">
+        <img id="gallery-lightbox-img" src="" alt="Event Photo" class="max-h-[78vh] max-w-full mx-auto rounded-2xl object-contain shadow-2xl border border-white/15">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 inline-block max-w-xl">
+            <span id="gallery-lightbox-event" class="bg-amber-400 text-slate-950 text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase">EVENT</span>
+            <p id="gallery-lightbox-caption" class="text-xs sm:text-sm font-bold text-white mt-1"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- SMART CAMPUS & FACILITIES SHOWCASE MODAL                  -->
+<!-- ========================================================= -->
+<div id="smart-campus-modal" class="fs-modal !bg-slate-950/90 justify-center items-start p-2 sm:p-5 overflow-y-auto" style="z-index: 9550; display: none;">
+    <div class="bg-white rounded-3xl w-full max-w-5xl mx-auto my-2 sm:my-4 shadow-2xl overflow-hidden border-2 border-blue-950">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-[#071952] via-blue-900 to-slate-900 text-white p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-400 text-slate-950 flex items-center justify-center text-lg shrink-0">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm sm:text-base font-black uppercase tracking-wide text-amber-300">Smart Campus &amp; Facilities</h3>
+                    <p id="campus-modal-subtitle" class="text-[10px] text-blue-200 font-semibold">TLSM World School Infrastructure</p>
+                </div>
+            </div>
+            <button type="button" onclick="document.getElementById('smart-campus-modal').style.display='none'" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-red-600 text-white flex items-center justify-center transition-colors">
+                <i class="fas fa-times text-base"></i>
+            </button>
+        </div>
+
+        <!-- Facility Category Pills -->
+        <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center gap-2 overflow-x-auto" id="campus-category-filter-bar">
+            <button type="button" onclick="window.setCampusCategoryFilter('ALL')" class="px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase bg-blue-950 text-white whitespace-nowrap">All Facilities</button>
+        </div>
+
+        <!-- Facilities Cards Grid -->
+        <div class="p-4 sm:p-5 max-h-[75vh] overflow-y-auto">
+            <div id="smart-campus-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <p class="col-span-full text-center text-xs font-bold text-slate-400 py-10">Loading campus facilities...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
 <div id="main-modal" class="fs-modal">  
     <div id="modal-header">  
@@ -6817,7 +7261,7 @@ window.switchTab = (t) => {
 // 📂 DROPDOWN NAVIGATION & SUB-ADMIN PERMISSION CONTROLLER
 // =========================================================
 const adminDropdownGroups = {
-    "dd-group-dev": ["publish", "manage", "slider-mgmt", "nvs-portal-ctrl", "library-mgmt", "login-mgmt", "users", "sub-admins", "feedback"],
+    "dd-group-dev": ["publish", "manage", "slider-mgmt", "nvs-portal-ctrl", "library-mgmt", "login-mgmt", "gallery-mgmt", "wall-of-fame-mgmt", "campus-mgmt", "users", "sub-admins", "feedback"],
     "dd-group-exam": ["excel-results", "admit", "reeval"],
     "dd-group-navratna": ["nvs-register", "nvs-registered", "nvs-verification", "exam-controller", "principal-desk"]
 };
@@ -12360,7 +12804,7 @@ window.approveNvsAdmission = async (candidateId) => {
 };
 
 // =====================================================================
-// 🏠 HOME SLIDER (5s AUTO), SCHOLARSHIP PORTAL & LIBRARY CORNER ENGINE
+// 🏠 HOME SLIDER (5s AUTO - SEPARATE DOCS), SCHOLARSHIP & LIBRARY ENGINE
 // =====================================================================
 let homeSliderImages = [];
 let homeSliderCurrentIndex = 0;
@@ -12380,14 +12824,13 @@ window.initHomeAndLibrarySystem = async () => {
     homeLibListenerStarted = true;
 
     try {
-        const { db, doc, collection, onSnapshot } = await getNvsFb();
+        const { db, doc, collection, setDoc, onSnapshot } = await getNvsFb();
 
-        // 1. Listen to Settings (Slider Images, Portal Visibility, Library Classes & Subjects)
-        onSnapshot(doc(db, "settings", "app"), (snap) => {
+        // 1. Listen to Settings (Portal Visibility, Library Classes & Subjects)
+        onSnapshot(doc(db, "settings", "app"), async (snap) => {
             if (snap.exists()) {
                 const d = snap.data();
-                homeSliderImages = Array.isArray(d.homeSliderImages) ? d.homeSliderImages : [];
-                isNvsPortalLive = d.nvsPortalLive !== false; // Default true unless explicitly hidden
+                isNvsPortalLive = d.nvsPortalLive !== false;
 
                 if (Array.isArray(d.libraryClasses) && d.libraryClasses.length > 0) {
                     libraryClasses = d.libraryClasses;
@@ -12395,16 +12838,47 @@ window.initHomeAndLibrarySystem = async () => {
                 if (Array.isArray(d.librarySubjects) && d.librarySubjects.length > 0) {
                     librarySubjects = d.librarySubjects;
                 }
+
+                // Auto-migrate old heavy slides out of settings/app into separate 'home_slider' docs
+                if (Array.isArray(d.homeSliderImages) && d.homeSliderImages.length > 0) {
+                    try {
+                        for (let i = 0; i < d.homeSliderImages.length; i++) {
+                            const oldSlide = d.homeSliderImages[i];
+                            const sId = oldSlide.id || ("slide_mig_" + Date.now() + "_" + i);
+                            await setDoc(doc(db, "home_slider", sId), {
+                                url: oldSlide.url,
+                                caption: oldSlide.caption || "",
+                                orderIndex: i,
+                                createdAtMs: Date.now() + i
+                            }, { merge: true });
+                        }
+                        // Clear heavy array from settings/app so 1MB limit is never hit
+                        await setDoc(doc(db, "settings", "app"), { homeSliderImages: [] }, { merge: true });
+                    } catch (migErr) {
+                        console.warn("Slider migration note:", migErr);
+                    }
+                }
             }
 
-            window.renderHomeSlider();
-            window.renderAdminSliderList();
             window.applyNvsPortalVisibility();
             window.renderLibraryConfigUI();
             window.renderLibraryCornerBooks();
         });
 
-        // 2. Listen to E-Books Collection ('secure_ebooks')
+        // 2. Listen to Dedicated 'home_slider' Collection (Each slide = separate 1MB doc)
+        onSnapshot(collection(db, "home_slider"), (snap) => {
+            const list = [];
+            snap.forEach((docSnap) => {
+                list.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            list.sort((a, b) => (Number(a.orderIndex) ?? 999) - (Number(b.orderIndex) ?? 999));
+            homeSliderImages = list;
+
+            window.renderHomeSlider();
+            window.renderAdminSliderList();
+        });
+
+        // 3. Listen to E-Books Collection ('secure_ebooks')
         onSnapshot(collection(db, "secure_ebooks"), (snap) => {
             allLibraryBooks = [];
             snap.forEach((docSnap) => {
@@ -12456,14 +12930,15 @@ window.renderHomeSlider = () => {
 
     const slide = homeSliderImages[homeSliderCurrentIndex];
     const captionOverlay = slide.caption
-        ? `<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 pt-8 text-white">
+        ? `<div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-3.5 pt-8 text-white">
                <p class="text-xs sm:text-sm font-black uppercase tracking-wide drop-shadow">${slide.caption}</p>
            </div>`
         : "";
 
     track.innerHTML = `
-        <div class="w-full h-full relative transition-opacity duration-500">
-            <img src="${slide.url}" alt="School Banner" class="w-full h-full object-cover">
+        <div class="w-full h-full relative flex items-center justify-center overflow-hidden bg-slate-950">
+            <img src="${slide.url}" aria-hidden="true" style="filter: blur(18px) brightness(0.55); transform: scale(1.15);" class="pointer-events-none absolute inset-0 w-full h-full object-cover">
+            <img src="${slide.url}" alt="School Banner" class="relative z-10 max-w-full max-h-full w-auto h-full object-contain drop-shadow-md">
             ${captionOverlay}
         </div>`;
 
@@ -12473,7 +12948,6 @@ window.renderHomeSlider = () => {
         `).join("");
     }
 
-    // Auto slide every 5 seconds (5000 ms)
     if (homeSliderImages.length > 1) {
         homeSliderTimer = setInterval(() => {
             homeSliderCurrentIndex = (homeSliderCurrentIndex + 1) % homeSliderImages.length;
@@ -12508,8 +12982,8 @@ window.handleSliderImageFile = (event) => {
         const img = new Image();
         img.onload = () => {
             const canvas = document.createElement("canvas");
-            const maxW = 1200;
-            const maxH = 520;
+            const maxW = 1100;
+            const maxH = 750;
             let width = img.width;
             let height = img.height;
 
@@ -12527,7 +13001,7 @@ window.handleSliderImageFile = (event) => {
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, width, height);
 
-            sliderUploadedBase64 = canvas.toDataURL("image/jpeg", 0.82);
+            sliderUploadedBase64 = canvas.toDataURL("image/jpeg", 0.78);
             const prevBox = document.getElementById("slider-upload-preview-box");
             const prevImg = document.getElementById("slider-upload-preview-img");
             if (prevBox && prevImg) {
@@ -12562,13 +13036,14 @@ window.addHomeSlide = async () => {
 
     try {
         const { db, doc, setDoc } = await getNvsFb();
-        const updatedSlides = [...homeSliderImages, {
-            id: "slide_" + Date.now(),
-            url: finalImgUrl,
-            caption: captionVal
-        }];
+        const slideId = "slide_" + Date.now();
 
-        await setDoc(doc(db, "settings", "app"), { homeSliderImages: updatedSlides }, { merge: true });
+        await setDoc(doc(db, "home_slider", slideId), {
+            url: finalImgUrl,
+            caption: captionVal,
+            orderIndex: homeSliderImages.length,
+            createdAtMs: Date.now()
+        });
 
         document.getElementById("slider-img-url-input").value = "";
         document.getElementById("slider-img-file-input").value = "";
@@ -12586,11 +13061,12 @@ window.addHomeSlide = async () => {
 };
 
 window.deleteHomeSlide = async (idx) => {
+    const target = homeSliderImages[idx];
+    if (!target) return;
     if (!confirm("Remove this banner slide from Home screen?")) return;
     try {
-        const { db, doc, setDoc } = await getNvsFb();
-        const updated = homeSliderImages.filter((_, i) => i !== idx);
-        await setDoc(doc(db, "settings", "app"), { homeSliderImages: updated }, { merge: true });
+        const { db, doc, deleteDoc } = await getNvsFb();
+        await deleteDoc(doc(db, "home_slider", target.id));
     } catch (e) {
         alert("Failed to delete slide: " + e.message);
     }
@@ -12601,11 +13077,12 @@ window.moveHomeSlide = async (idx, direction) => {
     if (targetIdx < 0 || targetIdx >= homeSliderImages.length) return;
     try {
         const { db, doc, setDoc } = await getNvsFb();
-        const updated = [...homeSliderImages];
-        const temp = updated[idx];
-        updated[idx] = updated[targetIdx];
-        updated[targetIdx] = temp;
-        await setDoc(doc(db, "settings", "app"), { homeSliderImages: updated }, { merge: true });
+        const slideA = homeSliderImages[idx];
+        const slideB = homeSliderImages[targetIdx];
+        await Promise.all([
+            setDoc(doc(db, "home_slider", slideA.id), { orderIndex: targetIdx }, { merge: true }),
+            setDoc(doc(db, "home_slider", slideB.id), { orderIndex: idx }, { merge: true })
+        ]);
     } catch (e) {
         alert("Failed to reorder slide: " + e.message);
     }
@@ -13074,6 +13551,707 @@ window.resetLoginCampusBgDefault = async () => {
     }
 };
 
+// =====================================================================
+// 📸 OUR GALLERY (PUBLIC COLLECTION + ADMIN MULTI-PHOTO MANAGER)
+// =====================================================================
+let allGalleryPhotos = [];
+let pendingGalleryBase64List = [];
+let activeGalleryFilter = "ALL";
+let filteredLightboxPhotos = [];
+let currentLightboxIndex = 0;
+let galleryListenerStarted = false;
+
+window.initSchoolGallerySystem = async () => {
+    if (galleryListenerStarted) return;
+    galleryListenerStarted = true;
+
+    try {
+        const { db, collection, onSnapshot } = await getNvsFb();
+        onSnapshot(collection(db, "school_gallery"), (snap) => {
+            allGalleryPhotos = [];
+            snap.forEach((docSnap) => {
+                allGalleryPhotos.push({ id: docSnap.id, ...docSnap.data() });
+            });
+
+            // Sort newest first
+            allGalleryPhotos.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+            const badge = document.getElementById("home-gallery-count-badge");
+            if (badge) badge.innerText = `${allGalleryPhotos.length} Photo${allGalleryPhotos.length === 1 ? '' : 's'}`;
+
+            const adminBadge = document.getElementById("admin-gallery-total-badge");
+            if (adminBadge) adminBadge.innerText = allGalleryPhotos.length;
+
+            window.syncGalleryEventOptions();
+            window.renderAdminGalleryGrid();
+            if (document.getElementById("our-gallery-modal")?.style.display === "flex") {
+                window.renderPublicGalleryGrid();
+            }
+        });
+    } catch (e) {
+        console.error("School Gallery Init Error:", e);
+    }
+};
+
+// Auto-start listener when page loads
+setTimeout(() => {
+    if (typeof window.initSchoolGallerySystem === "function") {
+        window.initSchoolGallerySystem();
+    }
+}, 1200);
+
+function getUniqueGalleryEvents() {
+    const set = new Set();
+    allGalleryPhotos.forEach(p => {
+        if (p.eventName) set.add(p.eventName.trim().toUpperCase());
+    });
+    return Array.from(set);
+}
+
+window.syncGalleryEventOptions = () => {
+    const events = getUniqueGalleryEvents();
+
+    // Admin Datalist
+    const datalist = document.getElementById("gal-existing-events-datalist");
+    if (datalist) {
+        datalist.innerHTML = events.map(ev => `<option value="${ev}">`).join("");
+    }
+
+    // Admin Filter Dropdown
+    const adminSel = document.getElementById("admin-gal-filter-select");
+    if (adminSel) {
+        const prev = adminSel.value;
+        adminSel.innerHTML = `<option value="ALL">ALL EVENTS (${allGalleryPhotos.length})</option>` +
+            events.map(ev => `<option value="${ev}" ${ev === prev ? 'selected' : ''}>${ev}</option>`).join("");
+    }
+};
+
+window.openOurGalleryModal = () => {
+    activeGalleryFilter = "ALL";
+    window.renderPublicGalleryFilterPills();
+    window.renderPublicGalleryGrid();
+    document.getElementById("our-gallery-modal").style.display = "flex";
+};
+
+window.setGalleryEventFilter = (evName) => {
+    activeGalleryFilter = evName;
+    window.renderPublicGalleryFilterPills();
+    window.renderPublicGalleryGrid();
+};
+
+window.renderPublicGalleryFilterPills = () => {
+    const bar = document.getElementById("gallery-event-filter-bar");
+    if (!bar) return;
+
+    const events = ["ALL", ...getUniqueGalleryEvents()];
+    bar.innerHTML = events.map(ev => {
+        const isActive = activeGalleryFilter === ev;
+        const label = ev === "ALL" ? `All Events (${allGalleryPhotos.length})` : ev;
+        const cls = isActive
+            ? "px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase bg-indigo-900 text-white shadow whitespace-nowrap"
+            : "px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 whitespace-nowrap";
+        return `<button type="button" data-ev="${ev}" onclick="window.setGalleryEventFilter(this.getAttribute('data-ev'))" class="${cls}">${label}</button>`;
+    }).join("");
+};
+
+window.renderPublicGalleryGrid = () => {
+    const grid = document.getElementById("our-gallery-photos-grid");
+    const sub = document.getElementById("gallery-modal-subtitle");
+    if (!grid) return;
+
+    filteredLightboxPhotos = activeGalleryFilter === "ALL"
+        ? [...allGalleryPhotos]
+        : allGalleryPhotos.filter(p => (p.eventName || "").toUpperCase() === activeGalleryFilter);
+
+    if (sub) {
+        sub.innerText = activeGalleryFilter === "ALL"
+            ? `Showing All ${filteredLightboxPhotos.length} School Memories`
+            : `${activeGalleryFilter} (${filteredLightboxPhotos.length} Photos)`;
+    }
+
+    if (filteredLightboxPhotos.length === 0) {
+        grid.innerHTML = `
+            <div class="col-span-full text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                <i class="fas fa-images text-3xl text-slate-400 mb-2"></i>
+                <p class="text-xs font-black text-slate-600 uppercase">No Photos Uploaded Yet</p>
+                <p class="text-[10px] font-bold text-slate-400 mt-1">School event photos will appear here once uploaded by Admin.</p>
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = filteredLightboxPhotos.map((p, idx) => `
+        <div onclick="window.openGalleryLightbox(${idx})" class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-square cursor-pointer shadow-sm hover:shadow-lg transition-all">
+            <img src="${p.url}" alt="${p.caption || p.eventName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2.5 pt-7 text-white">
+                <span class="bg-amber-400 text-slate-950 text-[7px] font-black px-1.5 py-0.5 rounded uppercase inline-block">${p.eventName || 'EVENT'}</span>
+                ${p.caption ? `<p class="text-[10px] font-bold truncate mt-0.5">${p.caption}</p>` : ''}
+            </div>
+        </div>
+    `).join("");
+};
+
+window.openGalleryLightbox = (index) => {
+    if (!filteredLightboxPhotos[index]) return;
+    currentLightboxIndex = index;
+    const item = filteredLightboxPhotos[index];
+    document.getElementById("gallery-lightbox-img").src = item.url;
+    document.getElementById("gallery-lightbox-event").innerText = item.eventName || "SCHOOL EVENT";
+    const capEl = document.getElementById("gallery-lightbox-caption");
+    capEl.innerText = item.caption || "";
+    capEl.style.display = item.caption ? "block" : "none";
+    document.getElementById("gallery-lightbox-modal").style.display = "flex";
+};
+
+window.navGalleryLightbox = (step) => {
+    if (filteredLightboxPhotos.length <= 1) return;
+    const nextIdx = (currentLightboxIndex + step + filteredLightboxPhotos.length) % filteredLightboxPhotos.length;
+    window.openGalleryLightbox(nextIdx);
+};
+
+// =========================================================
+// ADMIN: MULTI-FILE COMPRESSION, UPLOAD & DELETE
+// =========================================================
+window.handleGalleryMultiFiles = async (event) => {
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+
+    pendingGalleryBase64List = [];
+    const strip = document.getElementById("gal-upload-preview-strip");
+    const countTxt = document.getElementById("gal-selected-count-text");
+    const thumbs = document.getElementById("gal-preview-thumbs");
+
+    if (strip) strip.classList.remove("hidden");
+    if (countTxt) countTxt.innerText = `Compressing ${files.length} photo(s)...`;
+    if (thumbs) thumbs.innerHTML = "";
+
+    const compressFile = (file) => new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                const maxDim = 1000;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                    if (w > h) {
+                        h = Math.round((h * maxDim) / w);
+                        w = maxDim;
+                    } else {
+                        w = Math.round((w * maxDim) / h);
+                        h = maxDim;
+                    }
+                }
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL("image/jpeg", 0.78));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    for (const f of files) {
+        const b64 = await compressFile(f);
+        pendingGalleryBase64List.push(b64);
+    }
+
+    if (countTxt) countTxt.innerText = `${pendingGalleryBase64List.length} Photo(s) Ready to Publish`;
+    if (thumbs) {
+        thumbs.innerHTML = pendingGalleryBase64List.map(src =>
+            `<img src="${src}" class="w-16 h-16 rounded-xl object-cover border border-purple-300 shrink-0">`
+        ).join("");
+    }
+};
+
+window.saveGalleryPhotos = async () => {
+    const eventName = (document.getElementById("gal-event-name-input")?.value || "").trim().toUpperCase();
+    const caption = (document.getElementById("gal-caption-input")?.value || "").trim();
+    const urlVal = (document.getElementById("gal-url-input")?.value || "").trim();
+
+    if (!eventName) {
+        alert("Please enter an Event / Occasion Name first (e.g. ANNUAL FUNCTION 2026)!");
+        return;
+    }
+
+    const itemsToSave = [...pendingGalleryBase64List];
+    if (urlVal) itemsToSave.push(urlVal);
+
+    if (itemsToSave.length === 0) {
+        alert("Please select photo files from your device or paste an Image URL!");
+        return;
+    }
+
+    const btn = document.getElementById("btn-save-gallery-photos");
+    const oldText = btn.innerHTML;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-1.5"></i> UPLOADING ${itemsToSave.length} PHOTO(S)...`;
+    btn.disabled = true;
+
+    try {
+        const { db, doc, setDoc } = await getNvsFb();
+        const baseTime = Date.now();
+
+        for (let i = 0; i < itemsToSave.length; i++) {
+            const docId = `gal_${baseTime}_${i}`;
+            await setDoc(doc(db, "school_gallery", docId), {
+                eventName: eventName,
+                caption: caption,
+                url: itemsToSave[i],
+                createdAtMs: baseTime + i
+            });
+        }
+
+        document.getElementById("gal-multi-file-input").value = "";
+        document.getElementById("gal-url-input").value = "";
+        document.getElementById("gal-caption-input").value = "";
+        pendingGalleryBase64List = [];
+        document.getElementById("gal-upload-preview-strip")?.classList.add("hidden");
+
+        alert(`✅ ${itemsToSave.length} photo(s) published to "${eventName}" in Our Gallery!`);
+    } catch (e) {
+        alert("Failed to upload gallery photos: " + e.message);
+    } finally {
+        btn.innerHTML = oldText;
+        btn.disabled = false;
+    }
+};
+
+window.deleteGalleryPhoto = async (docId) => {
+    if (!confirm("Remove this photo from Our Gallery?")) return;
+    try {
+        const { db, doc, deleteDoc } = await getNvsFb();
+        await deleteDoc(doc(db, "school_gallery", docId));
+    } catch (e) {
+        alert("Failed to delete photo: " + e.message);
+    }
+};
+
+window.renderAdminGalleryGrid = () => {
+    const grid = document.getElementById("admin-gallery-manage-grid");
+    if (!grid) return;
+
+    const filterVal = (document.getElementById("admin-gal-filter-select")?.value || "ALL").toUpperCase();
+    const list = filterVal === "ALL"
+        ? allGalleryPhotos
+        : allGalleryPhotos.filter(p => (p.eventName || "").toUpperCase() === filterVal);
+
+    if (list.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-xs font-bold text-slate-400 text-center py-6">No photos found in this category.</p>`;
+        return;
+    }
+
+    grid.innerHTML = list.map(p => `
+        <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 group">
+            <img src="${p.url}" class="w-full h-32 object-cover">
+            <button type="button" onclick="window.deleteGalleryPhoto('${p.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-lg bg-red-600 hover:bg-red-700 text-white flex items-center justify-center text-xs shadow">
+                <i class="fas fa-trash"></i>
+            </button>
+            <div class="p-2">
+                <span class="bg-purple-100 text-purple-900 text-[8px] font-black px-1.5 py-0.5 rounded uppercase block truncate">${p.eventName}</span>
+                <p class="text-[9px] font-bold text-slate-600 truncate mt-0.5">${p.caption || 'No caption'}</p>
+            </div>
+        </div>
+    `).join("");
+};
+
+// =====================================================================
+// 🏆 WALL OF FAME (TOPPERS) & SMART CAMPUS FACILITIES ENGINE
+// =====================================================================
+let allWallOfFameList = [];
+let wofPendingBase64 = "";
+
+let allCampusFacilitiesList = [];
+let campusPendingBase64 = "";
+let activeCampusCatFilter = "ALL";
+let wofCampusListenerStarted = false;
+
+function compressSingleImageFile(file, maxDim = 900, quality = 0.8) {
+    return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                    if (w > h) {
+                        h = Math.round((h * maxDim) / w);
+                        w = maxDim;
+                    } else {
+                        w = Math.round((w * maxDim) / h);
+                        h = maxDim;
+                    }
+                }
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+window.initWofAndCampusSystem = async () => {
+    if (wofCampusListenerStarted) return;
+    wofCampusListenerStarted = true;
+
+    try {
+        const { db, collection, onSnapshot } = await getNvsFb();
+
+        // 1. Wall of Fame Real-time Listener
+        onSnapshot(collection(db, "wall_of_fame"), (snap) => {
+            allWallOfFameList = [];
+            snap.forEach(d => allWallOfFameList.push({ id: d.id, ...d.data() }));
+            allWallOfFameList.sort((a, b) => (Number(a.orderRank) || 99) - (Number(b.orderRank) || 99));
+
+            const adminBadge = document.getElementById("admin-wof-count-badge");
+            if (adminBadge) adminBadge.innerText = allWallOfFameList.length;
+
+            window.renderHomeWallOfFame();
+            window.renderAdminWallOfFameList();
+        });
+
+        // 2. Smart Campus & Facilities Real-time Listener
+        onSnapshot(collection(db, "campus_facilities"), (snap) => {
+            allCampusFacilitiesList = [];
+            snap.forEach(d => allCampusFacilitiesList.push({ id: d.id, ...d.data() }));
+            allCampusFacilitiesList.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+            const homeBadge = document.getElementById("home-campus-count-badge");
+            if (homeBadge) homeBadge.innerText = `${allCampusFacilitiesList.length} Facilit${allCampusFacilitiesList.length === 1 ? 'y' : 'ies'}`;
+
+            const adminBadge = document.getElementById("admin-campus-count-badge");
+            if (adminBadge) adminBadge.innerText = allCampusFacilitiesList.length;
+
+            window.renderAdminCampusList();
+            if (document.getElementById("smart-campus-modal")?.style.display === "flex") {
+                window.renderCampusModalFilters();
+                window.renderCampusModalGrid();
+            }
+        });
+    } catch (e) {
+        console.error("WOF & Campus Init Error:", e);
+    }
+};
+
+setTimeout(() => {
+    if (typeof window.initWofAndCampusSystem === "function") {
+        window.initWofAndCampusSystem();
+    }
+}, 1300);
+
+// =========================================================
+// A. WALL OF FAME (HOME DISPLAY + ADMIN CRUD)
+// =========================================================
+window.renderHomeWallOfFame = () => {
+    const grid = document.getElementById("home-wall-of-fame-grid");
+    if (!grid) return;
+
+    if (allWallOfFameList.length === 0) {
+        grid.innerHTML = `
+            <div class="col-span-full bg-white/80 border border-dashed border-amber-300 rounded-2xl p-5 text-center">
+                <i class="fas fa-medal text-2xl text-amber-500 mb-1.5"></i>
+                <p class="text-xs font-black text-slate-700 uppercase">Toppers List Updating Soon</p>
+                <p class="text-[10px] font-bold text-slate-500 mt-0.5">School toppers &amp; rankers will be featured here soon.</p>
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = allWallOfFameList.map((t, idx) => {
+        const crownColor = idx === 0 ? "bg-amber-400 text-slate-950" : idx === 1 ? "bg-slate-200 text-slate-900" : idx === 2 ? "bg-orange-300 text-slate-950" : "bg-blue-900 text-white";
+        return `
+        <div class="bg-white border-2 border-amber-200/80 hover:border-amber-400 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm transition-all">
+            <div class="relative shrink-0">
+                <img src="${t.photoUrl}" alt="${t.studentName}" class="w-16 h-20 rounded-xl object-cover border-2 border-amber-400 bg-slate-100 shadow-sm">
+                <span class="absolute -top-2 -left-2 w-6 h-6 rounded-full ${crownColor} text-[9px] font-black flex items-center justify-center shadow border border-white">
+                    #${idx + 1}
+                </span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <span class="inline-block bg-orange-100 text-orange-800 text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-wide">
+                    ${t.badgeText || 'STAR TOPPER'}
+                </span>
+                <h4 class="text-xs sm:text-sm font-black text-slate-900 uppercase truncate mt-1">${t.studentName}</h4>
+                <p class="text-[10px] font-bold text-slate-500 truncate">${t.studentClass} ${t.session ? `(${t.session})` : ''}</p>
+                <div class="mt-1.5 inline-block bg-blue-950 text-amber-300 text-[9px] font-black px-2.5 py-0.5 rounded-lg uppercase">
+                    ${t.achievement}
+                </div>
+            </div>
+        </div>`;
+    }).join("");
+};
+
+window.handleWofPhotoFile = async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    wofPendingBase64 = await compressSingleImageFile(file, 450, 0.82);
+    const box = document.getElementById("wof-preview-box");
+    const img = document.getElementById("wof-preview-img");
+    if (box && img) {
+        img.src = wofPendingBase64;
+        box.classList.remove("hidden");
+    }
+};
+
+window.saveWallOfFameEntry = async () => {
+    const name = (document.getElementById("wof-name-input")?.value || "").trim().toUpperCase();
+    const cls = (document.getElementById("wof-class-input")?.value || "").trim().toUpperCase();
+    const score = (document.getElementById("wof-score-input")?.value || "").trim().toUpperCase();
+    const badge = (document.getElementById("wof-badge-input")?.value || "SCHOOL TOPPER").trim().toUpperCase();
+    const session = (document.getElementById("wof-session-input")?.value || "2026-27").trim();
+    const orderRank = Number(document.getElementById("wof-order-input")?.value) || 1;
+    const urlVal = (document.getElementById("wof-photo-url")?.value || "").trim();
+    const finalPhoto = wofPendingBase64 || urlVal;
+
+    if (!name || !cls || !score || !finalPhoto) {
+        alert("Please fill Student Name, Class, Score/Rank, and attach a Photo!");
+        return;
+    }
+
+    const btn = document.getElementById("btn-save-wof");
+    const oldText = btn.innerHTML;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-1.5"></i> SAVING TOPPER...`;
+    btn.disabled = true;
+
+    try {
+        const { db, doc, setDoc } = await getNvsFb();
+        const docId = "wof_" + Date.now();
+        await setDoc(doc(db, "wall_of_fame", docId), {
+            studentName: name,
+            studentClass: cls,
+            achievement: score,
+            badgeText: badge,
+            session: session,
+            orderRank: orderRank,
+            photoUrl: finalPhoto,
+            createdAtMs: Date.now()
+        });
+
+        document.getElementById("wof-name-input").value = "";
+        document.getElementById("wof-class-input").value = "";
+        document.getElementById("wof-score-input").value = "";
+        document.getElementById("wof-photo-file").value = "";
+        document.getElementById("wof-photo-url").value = "";
+        wofPendingBase64 = "";
+        document.getElementById("wof-preview-box")?.classList.add("hidden");
+
+        alert(`✅ ${name} added to Wall of Fame!`);
+    } catch (e) {
+        alert("Failed to save topper: " + e.message);
+    } finally {
+        btn.innerHTML = oldText;
+        btn.disabled = false;
+    }
+};
+
+window.deleteWallOfFameEntry = async (docId) => {
+    if (!confirm("Remove this student from Wall of Fame?")) return;
+    try {
+        const { db, doc, deleteDoc } = await getNvsFb();
+        await deleteDoc(doc(db, "wall_of_fame", docId));
+    } catch (e) {
+        alert("Failed to delete entry: " + e.message);
+    }
+};
+
+window.renderAdminWallOfFameList = () => {
+    const listEl = document.getElementById("admin-wof-list");
+    if (!listEl) return;
+
+    if (allWallOfFameList.length === 0) {
+        listEl.innerHTML = `<p class="col-span-full text-xs font-bold text-slate-400 text-center py-4">No toppers added yet.</p>`;
+        return;
+    }
+
+    listEl.innerHTML = allWallOfFameList.map(t => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <img src="${t.photoUrl}" class="w-12 h-14 rounded-xl object-cover border border-amber-300 shrink-0">
+                <div class="min-w-0">
+                    <span class="bg-amber-100 text-amber-900 text-[8px] font-black px-1.5 py-0.5 rounded uppercase">#${t.orderRank || '-'} • ${t.badgeText}</span>
+                    <b class="text-xs text-slate-900 uppercase block truncate mt-0.5">${t.studentName}</b>
+                    <span class="text-[10px] font-bold text-slate-500 block truncate">${t.studentClass} • ${t.achievement}</span>
+                </div>
+            </div>
+            <button type="button" onclick="window.deleteWallOfFameEntry('${t.id}')" class="w-8 h-8 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 flex items-center justify-center shrink-0 transition-colors">
+                <i class="fas fa-trash text-xs"></i>
+            </button>
+        </div>
+    `).join("");
+};
+
+// =========================================================
+// B. SMART CAMPUS & FACILITIES SHOWCASE (MODAL + ADMIN CRUD)
+// =========================================================
+window.openSmartCampusModal = () => {
+    activeCampusCatFilter = "ALL";
+    window.renderCampusModalFilters();
+    window.renderCampusModalGrid();
+    document.getElementById("smart-campus-modal").style.display = "flex";
+};
+
+window.setCampusCategoryFilter = (cat) => {
+    activeCampusCatFilter = cat;
+    window.renderCampusModalFilters();
+    window.renderCampusModalGrid();
+};
+
+window.renderCampusModalFilters = () => {
+    const bar = document.getElementById("campus-category-filter-bar");
+    if (!bar) return;
+
+    const cats = new Set(["ALL"]);
+    allCampusFacilitiesList.forEach(f => {
+        if (f.category) cats.add(f.category.trim().toUpperCase());
+    });
+
+    bar.innerHTML = Array.from(cats).map(cat => {
+        const isActive = activeCampusCatFilter === cat;
+        const label = cat === "ALL" ? `All Facilities (${allCampusFacilitiesList.length})` : cat;
+        const cls = isActive
+            ? "px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase bg-blue-950 text-white shadow whitespace-nowrap"
+            : "px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase bg-white border border-slate-200 text-slate-700 hover:border-blue-400 whitespace-nowrap";
+        return `<button type="button" data-cat="${cat}" onclick="window.setCampusCategoryFilter(this.getAttribute('data-cat'))" class="${cls}">${label}</button>`;
+    }).join("");
+};
+
+window.renderCampusModalGrid = () => {
+    const grid = document.getElementById("smart-campus-cards-grid");
+    const sub = document.getElementById("campus-modal-subtitle");
+    if (!grid) return;
+
+    const list = activeCampusCatFilter === "ALL"
+        ? allCampusFacilitiesList
+        : allCampusFacilitiesList.filter(f => (f.category || "").toUpperCase() === activeCampusCatFilter);
+
+    if (sub) {
+        sub.innerText = activeCampusCatFilter === "ALL"
+            ? `Showing All ${list.length} Campus Facilities`
+            : `${activeCampusCatFilter} (${list.length})`;
+    }
+
+    if (list.length === 0) {
+        grid.innerHTML = `
+            <div class="col-span-full text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                <i class="fas fa-university text-3xl text-slate-400 mb-2"></i>
+                <p class="text-xs font-black text-slate-600 uppercase">No Campus Facilities Added Yet</p>
+                <p class="text-[10px] font-bold text-slate-400 mt-1">Labs, classrooms &amp; transport photos will appear here once added by Admin.</p>
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = list.map(f => `
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+            <div class="h-44 w-full bg-slate-100 relative overflow-hidden">
+                <img src="${f.photoUrl}" alt="${f.title}" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 bg-blue-950/90 text-amber-300 text-[8px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
+                    ${f.category}
+                </span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                    <h4 class="text-xs sm:text-sm font-black text-slate-900 uppercase">${f.title}</h4>
+                    <p class="text-[10px] text-slate-600 font-medium leading-relaxed mt-1">${f.description || ''}</p>
+                </div>
+            </div>
+        </div>
+    `).join("");
+};
+
+window.handleCampusPhotoFile = async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    campusPendingBase64 = await compressSingleImageFile(file, 960, 0.8);
+    const box = document.getElementById("campus-preview-box");
+    const img = document.getElementById("campus-preview-img");
+    if (box && img) {
+        img.src = campusPendingBase64;
+        box.classList.remove("hidden");
+    }
+};
+
+window.saveCampusFacility = async () => {
+    const category = (document.getElementById("campus-cat-input")?.value || "").trim().toUpperCase();
+    const title = (document.getElementById("campus-title-input")?.value || "").trim();
+    const desc = (document.getElementById("campus-desc-input")?.value || "").trim();
+    const urlVal = (document.getElementById("campus-photo-url")?.value || "").trim();
+    const finalPhoto = campusPendingBase64 || urlVal;
+
+    if (!category || !title || !finalPhoto) {
+        alert("Please fill Facility Category, Title, and upload or paste a Photo!");
+        return;
+    }
+
+    const btn = document.getElementById("btn-save-campus");
+    const oldText = btn.innerHTML;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-1.5"></i> SAVING FACILITY...`;
+    btn.disabled = true;
+
+    try {
+        const { db, doc, setDoc } = await getNvsFb();
+        const docId = "fac_" + Date.now();
+        await setDoc(doc(db, "campus_facilities", docId), {
+            category: category,
+            title: title,
+            description: desc,
+            photoUrl: finalPhoto,
+            createdAtMs: Date.now()
+        });
+
+        document.getElementById("campus-cat-input").value = "";
+        document.getElementById("campus-title-input").value = "";
+        document.getElementById("campus-desc-input").value = "";
+        document.getElementById("campus-photo-file").value = "";
+        document.getElementById("campus-photo-url").value = "";
+        campusPendingBase64 = "";
+        document.getElementById("campus-preview-box")?.classList.add("hidden");
+
+        alert(`✅ "${title}" added to Smart Campus & Facilities Showcase!`);
+    } catch (e) {
+        alert("Failed to save facility: " + e.message);
+    } finally {
+        btn.innerHTML = oldText;
+        btn.disabled = false;
+    }
+};
+
+window.deleteCampusFacility = async (docId) => {
+    if (!confirm("Remove this facility from Smart Campus Showcase?")) return;
+    try {
+        const { db, doc, deleteDoc } = await getNvsFb();
+        await deleteDoc(doc(db, "campus_facilities", docId));
+    } catch (e) {
+        alert("Failed to delete facility: " + e.message);
+    }
+};
+
+window.renderAdminCampusList = () => {
+    const listEl = document.getElementById("admin-campus-list");
+    if (!listEl) return;
+
+    if (allCampusFacilitiesList.length === 0) {
+        listEl.innerHTML = `<p class="col-span-full text-xs font-bold text-slate-400 text-center py-4">No facilities added yet.</p>`;
+        return;
+    }
+
+    listEl.innerHTML = allCampusFacilitiesList.map(f => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden relative">
+            <img src="${f.photoUrl}" class="w-full h-32 object-cover">
+            <button type="button" onclick="window.deleteCampusFacility('${f.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-lg bg-red-600 hover:bg-red-700 text-white flex items-center justify-center text-xs shadow">
+                <i class="fas fa-trash"></i>
+            </button>
+            <div class="p-2.5">
+                <span class="bg-sky-100 text-sky-900 text-[8px] font-black px-1.5 py-0.5 rounded uppercase inline-block">${f.category}</span>
+                <b class="text-xs text-slate-900 uppercase block truncate mt-1">${f.title}</b>
+                <p class="text-[9px] text-slate-500 truncate mt-0.5">${f.description || ''}</p>
+            </div>
+        </div>
+    `).join("");
+};
 
 
 </script>
