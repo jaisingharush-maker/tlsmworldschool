@@ -14478,9 +14478,10 @@ window.renderCampusModalGrid = () => {
 
     grid.innerHTML = list.map(f => `
         <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
-            <div class="h-44 w-full bg-slate-100 relative overflow-hidden">
-                <img src="${f.photoUrl}" alt="${f.title}" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 bg-blue-950/90 text-amber-300 text-[8px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
+            <div class="h-56 sm:h-60 w-full bg-slate-950 relative overflow-hidden flex items-center justify-center">
+                <img src="${f.photoUrl}" aria-hidden="true" style="filter: blur(14px) brightness(0.6); transform: scale(1.15);" class="pointer-events-none absolute inset-0 w-full h-full object-cover">
+                <img src="${f.photoUrl}" alt="${f.title}" class="relative z-10 w-full h-full object-contain drop-shadow-md">
+                <span class="absolute top-2.5 left-2.5 z-20 bg-blue-950/90 text-amber-300 text-[8px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
                     ${f.category}
                 </span>
             </div>
@@ -14572,8 +14573,11 @@ window.renderAdminCampusList = () => {
 
     listEl.innerHTML = allCampusFacilitiesList.map(f => `
         <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden relative">
-            <img src="${f.photoUrl}" class="w-full h-32 object-cover">
-            <button type="button" onclick="window.deleteCampusFacility('${f.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-lg bg-red-600 hover:bg-red-700 text-white flex items-center justify-center text-xs shadow">
+            <div class="w-full h-36 bg-slate-950 relative overflow-hidden flex items-center justify-center">
+                <img src="${f.photoUrl}" aria-hidden="true" style="filter: blur(12px) brightness(0.6); transform: scale(1.15);" class="pointer-events-none absolute inset-0 w-full h-full object-cover">
+                <img src="${f.photoUrl}" class="relative z-10 w-full h-full object-contain">
+            </div>
+            <button type="button" onclick="window.deleteCampusFacility('${f.id}')" class="absolute top-2 right-2 z-20 w-7 h-7 rounded-lg bg-red-600 hover:bg-red-700 text-white flex items-center justify-center text-xs shadow">
                 <i class="fas fa-trash"></i>
             </button>
             <div class="p-2.5">
@@ -14584,6 +14588,7 @@ window.renderAdminCampusList = () => {
         </div>
     `).join("");
 };
+
 
 // =====================================================================
 // 📋 ADMISSION INQUIRY SYSTEM (FIELD VISIT / WALK-IN + LEDGER EXPORT)
