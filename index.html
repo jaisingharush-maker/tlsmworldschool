@@ -1059,6 +1059,9 @@
                     <span class="flex items-center gap-2"><i class="fas fa-users w-3.5 text-center"></i> REGISTERED CANDIDATES</span>
                     <span id="nvs-reg-count" class="bg-blue-100 text-blue-800 text-[8px] font-black px-1.5 py-0.5 rounded-full">0</span>
                 </div>
+                                <div onclick="showAdminSection('inq-register')" id="sub-btn-inq-register" class="admin-sub-tab text-teal-800 w-full text-left flex items-center gap-2"><i class="fas fa-clipboard-list w-3.5 text-center"></i> INQUIRY FORM</div>
+                <div onclick="showAdminSection('inq-list')" id="sub-btn-inq-list" class="admin-sub-tab text-cyan-800 w-full text-left flex items-center gap-2"><i class="fas fa-address-book w-3.5 text-center"></i> INQUIRED CANDIDATES</div>
+
                 <div onclick="showAdminSection('nvs-verification')" id="sub-btn-nvs-verification" class="admin-sub-tab text-amber-700 w-full text-left flex items-center justify-between">
                     <span class="flex items-center gap-2"><i class="fas fa-user-check w-3.5 text-center"></i> CANDIDATE VERIFICATION</span>
                     <span id="nvs-verify-badge" class="bg-amber-100 text-amber-800 text-[8px] font-black px-1.5 py-0.5 rounded-full">0</span>
@@ -2259,6 +2262,319 @@
             </div>
         </div>
     </div>
+    
+        <!-- ========================================================= -->
+    <!-- ADMISSION INQUIRY FORM (FIELD VISIT / WALK-IN)            -->
+    <!-- ========================================================= -->
+    <div id="sec-inq-register" class="admin-section hidden pb-20 max-w-4xl mx-auto">
+        <div class="glass !p-5 border-2 border-teal-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-3 mb-4">
+                <div>
+                    <h3 class="text-sm sm:text-base font-black text-teal-950 uppercase">
+                        <i class="fas fa-clipboard-list text-teal-600 mr-1.5"></i>Admission Inquiry Form
+                    </h3>
+                    <p class="text-[10px] font-bold text-slate-500">Save Walk-In or Field Visit student inquiries directly to the database (No Admit Card generated).</p>
+                </div>
+                <span id="inq-form-mode-badge" class="bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase">New Inquiry</span>
+            </div>
+
+            <input type="hidden" id="inq-editing-id" value="">
+            <input type="hidden" id="inq-source-input" value="WALK-IN">
+
+            <!-- INQUIRY TYPE SELECTOR: WALK-IN vs FIELD VISIT -->
+            <div class="mb-4">
+                <label class="text-[9px] font-black text-slate-600 uppercase ml-1 block mb-1.5">Inquiry Mode (Kaise hui inquiry?) *</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" id="inq-src-btn-walkin" onclick="window.setInquirySource('WALK-IN')" class="p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 flex items-center gap-3 text-left transition-all shadow-sm">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shrink-0">
+                            <i class="fas fa-building"></i>
+                        </span>
+                        <div>
+                            <b class="text-xs uppercase block leading-tight">Walk-In Inquiry</b>
+                            <span class="text-[9px] font-bold text-emerald-700">Parents school aakar inquiry karwaye</span>
+                        </div>
+                    </button>
+
+                    <button type="button" id="inq-src-btn-field" onclick="window.setInquirySource('FIELD VISIT')" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 flex items-center gap-3 text-left transition-all">
+                        <span class="w-10 h-10 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-base shrink-0">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </span>
+                        <div>
+                            <b class="text-xs uppercase block leading-tight">Field Visit Inquiry</b>
+                            <span class="text-[9px] font-bold text-slate-500">Staff parents ke ghar jaakar inquiry kiye</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- EXTRA DETAILS SHOWN ONLY FOR FIELD VISIT -->
+            <div id="inq-field-visit-extra" class="hidden mb-4 p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="text-[9px] font-black text-indigo-900 uppercase ml-1">Visited By (Staff Name) *</label>
+                    <input type="text" id="inq-staff-name" class="publisher-input !mb-0 font-bold uppercase bg-white" placeholder="e.g. RAJESH SIR">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-indigo-900 uppercase ml-1">Village / Area / Landmark</label>
+                    <input type="text" id="inq-landmark" class="publisher-input !mb-0 font-bold bg-white" placeholder="e.g. Near Shiv Mandir, Jitaura">
+                </div>
+            </div>
+
+            <!-- STUDENT & INQUIRY DETAILS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-3">
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Inquiry Date *</label>
+                    <input type="date" id="inq-date" class="publisher-input !mb-0 font-bold bg-white">
+                </div>
+                <div class="sm:col-span-1 md:col-span-2">
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Student Full Name *</label>
+                    <input type="text" id="inq-student-name" class="publisher-input !mb-0 font-black uppercase" placeholder="e.g. ROHIT KUMAR">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Admission Class *</label>
+                    <select id="inq-class" class="publisher-input !mb-0 font-black uppercase bg-white">
+                        <option value="">-- SELECT CLASS --</option>
+                        <option value="NURSERY">NURSERY</option>
+                        <option value="LKG">LKG</option>
+                        <option value="UKG">UKG</option>
+                        <option value="CLASS 1">CLASS 1</option>
+                        <option value="CLASS 2">CLASS 2</option>
+                        <option value="CLASS 3">CLASS 3</option>
+                        <option value="CLASS 4">CLASS 4</option>
+                        <option value="CLASS 5">CLASS 5</option>
+                        <option value="CLASS 6">CLASS 6</option>
+                        <option value="CLASS 7">CLASS 7</option>
+                        <option value="CLASS 8">CLASS 8</option>
+                        <option value="CLASS 9">CLASS 9</option>
+                        <option value="CLASS 10">CLASS 10</option>
+                        <option value="CLASS 11">CLASS 11</option>
+                        <option value="CLASS 12">CLASS 12</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Gender</label>
+                    <select id="inq-gender" class="publisher-input !mb-0 font-bold uppercase bg-white">
+                        <option value="MALE">MALE</option>
+                        <option value="FEMALE">FEMALE</option>
+                        <option value="OTHER">OTHER</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Date of Birth (Optional)</label>
+                    <input type="date" id="inq-dob" class="publisher-input !mb-0 font-bold bg-white">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Category</label>
+                    <select id="inq-category" class="publisher-input !mb-0 font-bold uppercase bg-white">
+                        <option value="GENERAL">GENERAL</option>
+                        <option value="OBC">OBC</option>
+                        <option value="EBC">EBC</option>
+                        <option value="SC">SC</option>
+                        <option value="ST">ST</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Previous School Name (Optional)</label>
+                    <input type="text" id="inq-prev-school" class="publisher-input !mb-0 font-bold uppercase" placeholder="e.g. Govt. Middle School / Current School">
+                </div>
+            </div>
+
+            <!-- PARENT & CONTACT DETAILS -->
+            <div class="border-t border-slate-200 pt-3 mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Father's Name *</label>
+                    <input type="text" id="inq-father-name" class="publisher-input !mb-0 font-black uppercase" placeholder="e.g. RAMESH SINGH">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Father's Occupation (Optional)</label>
+                    <input type="text" id="inq-father-occ" class="publisher-input !mb-0 font-bold uppercase" placeholder="e.g. Farmer / Business / Service">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Mother's Name</label>
+                    <input type="text" id="inq-mother-name" class="publisher-input !mb-0 font-black uppercase" placeholder="e.g. SUNITA DEVI">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Mother's Occupation (Optional)</label>
+                    <input type="text" id="inq-mother-occ" class="publisher-input !mb-0 font-bold uppercase" placeholder="e.g. Homemaker / Teacher">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Mobile / WhatsApp Number *</label>
+                    <input type="tel" id="inq-mobile" maxlength="10" class="publisher-input !mb-0 font-black tracking-wider" placeholder="10-digit mobile number">
+                </div>
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Alternate Mobile (Optional)</label>
+                    <input type="tel" id="inq-alt-mobile" maxlength="10" class="publisher-input !mb-0 font-bold tracking-wider" placeholder="Alternate contact">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Full Address *</label>
+                    <textarea id="inq-address" rows="2" class="publisher-input !mb-0 font-bold" placeholder="Village / Tola, Post, Block, District, Pin Code"></textarea>
+                </div>
+            </div>
+
+            <!-- STATUS, REMARKS & OPTIONAL PHOTO -->
+            <div class="border-t border-slate-200 pt-3 mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+                <div>
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Inquiry Status</label>
+                    <select id="inq-status" class="publisher-input !mb-0 font-black uppercase bg-white">
+                        <option value="PENDING">PENDING</option>
+                        <option value="FOLLOW-UP">FOLLOW-UP</option>
+                        <option value="ADMITTED">ADMITTED</option>
+                        <option value="NOT INTERESTED">NOT INTERESTED</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-1 md:col-span-2">
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Follow-Up Remarks / Notes</label>
+                    <input type="text" id="inq-remarks" class="publisher-input !mb-0 font-bold" placeholder="e.g. Wants school bus from Piro; call after 2 days">
+                </div>
+                <div class="sm:col-span-2 md:col-span-3">
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Student Photo (Optional — auto-compressed)</label>
+                    <input type="file" id="inq-photo-file" accept="image/*" onchange="window.handleInqPhotoFile(event)" class="text-[10px] text-slate-600 w-full bg-slate-50 p-2 rounded-xl border border-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[9px] file:font-black file:bg-teal-700 file:text-white cursor-pointer">
+                    <div id="inq-photo-preview-box" class="hidden mt-2 flex items-center gap-3 bg-teal-50 border border-teal-200 p-2 rounded-xl">
+                        <img id="inq-photo-preview-img" src="" class="w-12 h-14 rounded-lg object-cover border border-teal-400">
+                        <span class="text-[9px] font-black text-teal-900 uppercase flex-1">Photo attached</span>
+                        <button type="button" onclick="window.clearInqPhoto()" class="bg-red-100 text-red-700 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+                <button type="button" id="btn-save-inquiry" onclick="window.saveSchoolInquiry()" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white py-3.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-lg transition-all">
+                    <i class="fas fa-save mr-1.5"></i> Save Inquiry Record
+                </button>
+                <button type="button" onclick="window.resetInquiryForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-5 py-3.5 rounded-xl font-black text-xs uppercase">
+                    Clear Form
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- OUR INQUIRED CANDIDATES LIST & DATE-RANGE LEDGER          -->
+    <!-- ========================================================= -->
+    <div id="sec-inq-list" class="admin-section hidden pb-20 max-w-6xl mx-auto space-y-4">
+        
+        <!-- Header & Summary Stats -->
+        <div class="glass !p-5 border-2 border-cyan-200 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-100 pb-3">
+                <div>
+                    <h3 class="text-sm sm:text-base font-black text-cyan-950 uppercase">
+                        <i class="fas fa-address-book text-cyan-600 mr-1.5"></i>Our Inquired Candidates List
+                    </h3>
+                    <p class="text-[10px] font-bold text-slate-500">Filter by date range (From – To), source (Walk-In / Field Visit), and print or download Ledger.</p>
+                </div>
+                <button type="button" onclick="showAdminSection('inq-register')" class="bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase shadow self-start sm:self-center">
+                    <i class="fas fa-plus mr-1"></i> New Inquiry
+                </button>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-center">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                    <span class="text-[8px] font-black text-slate-500 uppercase block">Filtered Total</span>
+                    <b id="inq-stat-total" class="text-xl font-black text-slate-900">0</b>
+                </div>
+                <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3">
+                    <span class="text-[8px] font-black text-indigo-700 uppercase block">Field Visit</span>
+                    <b id="inq-stat-field" class="text-xl font-black text-indigo-900">0</b>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                    <span class="text-[8px] font-black text-emerald-700 uppercase block">Walk-In</span>
+                    <b id="inq-stat-walkin" class="text-xl font-black text-emerald-900">0</b>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                    <span class="text-[8px] font-black text-amber-800 uppercase block">Today's Total</span>
+                    <b id="inq-stat-today" class="text-xl font-black text-amber-700">0</b>
+                </div>
+            </div>
+
+            <!-- Quick Date Presets -->
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[9px] font-black text-slate-500 uppercase mr-1"><i class="fas fa-calendar-alt mr-1"></i>Quick Range:</span>
+                <button type="button" onclick="window.setInquiryDatePreset('today')" class="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-600 hover:text-white border border-cyan-200 text-cyan-900 text-[9px] font-black uppercase transition-colors">Aaj (Today)</button>
+                <button type="button" onclick="window.setInquiryDatePreset('yesterday')" class="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-600 hover:text-white border border-cyan-200 text-cyan-900 text-[9px] font-black uppercase transition-colors">Kal (Yesterday)</button>
+                <button type="button" onclick="window.setInquiryDatePreset('last2')" class="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-600 hover:text-white border border-cyan-200 text-cyan-900 text-[9px] font-black uppercase transition-colors">Last 2 Days</button>
+                <button type="button" onclick="window.setInquiryDatePreset('last7')" class="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-600 hover:text-white border border-cyan-200 text-cyan-900 text-[9px] font-black uppercase transition-colors">Last 7 Days</button>
+                <button type="button" onclick="window.setInquiryDatePreset('month')" class="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-600 hover:text-white border border-cyan-200 text-cyan-900 text-[9px] font-black uppercase transition-colors">This Month</button>
+                <button type="button" onclick="window.setInquiryDatePreset('all')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-700 hover:text-white border border-slate-300 text-slate-700 text-[9px] font-black uppercase transition-colors">All Time</button>
+            </div>
+
+            <!-- Detailed Filter Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+                <div>
+                    <label class="text-[8px] font-black text-slate-500 uppercase ml-1">From Date</label>
+                    <input type="date" id="inq-filter-from" onchange="window.renderInquiriesList()" class="publisher-input !mb-0 text-[11px] font-bold bg-white">
+                </div>
+                <div>
+                    <label class="text-[8px] font-black text-slate-500 uppercase ml-1">To Date</label>
+                    <input type="date" id="inq-filter-to" onchange="window.renderInquiriesList()" class="publisher-input !mb-0 text-[11px] font-bold bg-white">
+                </div>
+                <div>
+                    <label class="text-[8px] font-black text-slate-500 uppercase ml-1">Mode / Source</label>
+                    <select id="inq-filter-source" onchange="window.renderInquiriesList()" class="publisher-input !mb-0 text-[10px] font-black uppercase bg-white">
+                        <option value="ALL">ALL MODES</option>
+                        <option value="FIELD VISIT">FIELD VISIT</option>
+                        <option value="WALK-IN">WALK-IN</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[8px] font-black text-slate-500 uppercase ml-1">Class</label>
+                    <select id="inq-filter-class" onchange="window.renderInquiriesList()" class="publisher-input !mb-0 text-[10px] font-black uppercase bg-white">
+                        <option value="ALL">ALL CLASSES</option>
+                        <option value="NURSERY">NURSERY</option>
+                        <option value="LKG">LKG</option>
+                        <option value="UKG">UKG</option>
+                        <option value="CLASS 1">CLASS 1</option>
+                        <option value="CLASS 2">CLASS 2</option>
+                        <option value="CLASS 3">CLASS 3</option>
+                        <option value="CLASS 4">CLASS 4</option>
+                        <option value="CLASS 5">CLASS 5</option>
+                        <option value="CLASS 6">CLASS 6</option>
+                        <option value="CLASS 7">CLASS 7</option>
+                        <option value="CLASS 8">CLASS 8</option>
+                        <option value="CLASS 9">CLASS 9</option>
+                        <option value="CLASS 10">CLASS 10</option>
+                        <option value="CLASS 11">CLASS 11</option>
+                        <option value="CLASS 12">CLASS 12</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[8px] font-black text-slate-500 uppercase ml-1">Status</label>
+                    <select id="inq-filter-status" onchange="window.renderInquiriesList()" class="publisher-input !mb-0 text-[10px] font-black uppercase bg-white">
+                        <option value="ALL">ALL STATUS</option>
+                        <option value="PENDING">PENDING</option>
+                        <option value="FOLLOW-UP">FOLLOW-UP</option>
+                        <option value="ADMITTED">ADMITTED</option>
+                        <option value="NOT INTERESTED">NOT INTERESTED</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[8px] font-black text-slate-500 uppercase ml-1">Search</label>
+                    <input type="text" id="inq-filter-search" oninput="window.renderInquiriesList()" class="publisher-input !mb-0 text-[11px] font-bold bg-white" placeholder="Name, Mobile, Staff...">
+                </div>
+            </div>
+
+            <!-- Ledger Print & Download Buttons -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+                <button type="button" id="btn-inq-print-ledger" onclick="window.printInquiryLedger()" class="bg-blue-950 hover:bg-blue-900 text-white px-4 py-2.5 rounded-xl text-[10px] font-black uppercase shadow flex items-center gap-1.5">
+                    <i class="fas fa-print"></i> Print Ledger
+                </button>
+                <button type="button" id="btn-inq-pdf-ledger" onclick="window.downloadInquiryLedgerPDF()" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2.5 rounded-xl text-[10px] font-black uppercase shadow flex items-center gap-1.5">
+                    <i class="fas fa-file-pdf"></i> Download PDF Ledger
+                </button>
+                <button type="button" id="btn-inq-csv-ledger" onclick="window.downloadInquiryLedgerCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-[10px] font-black uppercase shadow flex items-center gap-1.5">
+                    <i class="fas fa-file-csv"></i> Download Excel (CSV)
+                </button>
+                <span id="inq-range-summary-label" class="text-[10px] font-bold text-slate-500 ml-auto">Showing: All Dates</span>
+            </div>
+        </div>
+
+        <!-- Scrollable Candidates Table -->
+        <div class="glass !p-3 sm:!p-4 border border-slate-200">
+            <div id="inq-candidates-list" class="overflow-x-auto">
+                <p class="text-xs font-bold text-slate-400 text-center py-8">Loading inquired candidates...</p>
+            </div>
+        </div>
+    </div>
+
 
     <!-- ========================================================= -->
     <!-- NAVRATNA 3: CANDIDATE VERIFICATION (INVIGILATOR DESK)     -->
@@ -2602,6 +2918,19 @@
     </div>
 </div>
 
+<!-- ========================================================= -->
+<!-- INQUIRY DETAILS VIEW MODAL & OFF-SCREEN PDF SANDBOX       -->
+<!-- ========================================================= -->
+<div id="inq-detail-modal" class="fs-modal !bg-slate-900/80 justify-center items-center p-3" style="z-index: 10700; display: none;">
+    <div class="bg-white rounded-3xl p-5 w-full max-w-lg shadow-2xl mx-auto my-auto max-h-[90vh] overflow-y-auto relative border-4 border-teal-900">
+        <button type="button" onclick="document.getElementById('inq-detail-modal').style.display='none'" class="absolute top-4 right-4 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-600 w-8 h-8 rounded-xl flex items-center justify-center">
+            <i class="fas fa-times"></i>
+        </button>
+        <div id="inq-detail-body"></div>
+    </div>
+</div>
+
+<div id="inq-ledger-pdf-sandbox" style="position: fixed; top: -9999px; left: -9999px; width: 1120px; background: #ffffff; color: #0f172a; font-family: Arial, sans-serif;"></div>
 
 
 <div id="main-modal" class="fs-modal">  
@@ -7263,8 +7592,9 @@ window.switchTab = (t) => {
 const adminDropdownGroups = {
     "dd-group-dev": ["publish", "manage", "slider-mgmt", "nvs-portal-ctrl", "library-mgmt", "login-mgmt", "gallery-mgmt", "wall-of-fame-mgmt", "campus-mgmt", "users", "sub-admins", "feedback"],
     "dd-group-exam": ["excel-results", "admit", "reeval"],
-    "dd-group-navratna": ["nvs-register", "nvs-registered", "nvs-verification", "exam-controller", "principal-desk"]
+    "dd-group-navratna": ["nvs-register", "nvs-registered", "nvs-verification", "exam-controller", "principal-desk", "inq-register", "inq-list"]
 };
+
 
 
 window.toggleAdminDropdown = (menuId, event) => {
@@ -14251,6 +14581,776 @@ window.renderAdminCampusList = () => {
             </div>
         </div>
     `).join("");
+};
+
+// =====================================================================
+// 📋 ADMISSION INQUIRY SYSTEM (FIELD VISIT / WALK-IN + LEDGER EXPORT)
+// =====================================================================
+let allSchoolInquiries = [];
+let inqPendingPhotoBase64 = "";
+let inqListenerStarted = false;
+
+function getInqLocalDate(dateObj = new Date()) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+
+function addInqDays(baseDateStr, deltaDays) {
+    const parts = baseDateStr.split("-").map(Number);
+    const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+    dt.setDate(dt.getDate() + deltaDays);
+    return getInqLocalDate(dt);
+}
+
+function formatInqDate(isoDate) {
+    if (!isoDate || !isoDate.includes("-")) return isoDate || "-";
+    const [y, m, d] = isoDate.split("-");
+    return `${d}-${m}-${y}`;
+}
+
+function escInqHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function compressInqPhotoFile(file, maxDim = 420, quality = 0.78) {
+    return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                    if (w > h) {
+                        h = Math.round((h * maxDim) / w);
+                        w = maxDim;
+                    } else {
+                        w = Math.round((w * maxDim) / h);
+                        h = maxDim;
+                    }
+                }
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+window.initSchoolInquirySystem = async () => {
+    if (inqListenerStarted) return;
+    inqListenerStarted = true;
+
+    const dateInp = document.getElementById("inq-date");
+    if (dateInp && !dateInp.value) dateInp.value = getInqLocalDate();
+
+    try {
+        const { db, collection, onSnapshot } = await getNvsFb();
+        onSnapshot(collection(db, "school_inquiries"), (snap) => {
+            allSchoolInquiries = [];
+            snap.forEach((docSnap) => {
+                allSchoolInquiries.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            allSchoolInquiries.sort((a, b) => {
+                const dCmp = (b.inquiryDate || "").localeCompare(a.inquiryDate || "");
+                if (dCmp !== 0) return dCmp;
+                return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+            });
+            window.renderInquiriesList();
+        });
+    } catch (e) {
+        console.error("Inquiry System Init Error:", e);
+    }
+};
+
+setTimeout(() => {
+    if (typeof window.initSchoolInquirySystem === "function") {
+        window.initSchoolInquirySystem();
+    }
+}, 1400);
+
+window.setInquirySource = (source) => {
+    const val = source === "FIELD VISIT" ? "FIELD VISIT" : "WALK-IN";
+    const inp = document.getElementById("inq-source-input");
+    if (inp) inp.value = val;
+
+    const walkBtn = document.getElementById("inq-src-btn-walkin");
+    const fieldBtn = document.getElementById("inq-src-btn-field");
+    const extraBox = document.getElementById("inq-field-visit-extra");
+
+    if (val === "WALK-IN") {
+        if (walkBtn) walkBtn.className = "p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 flex items-center gap-3 text-left transition-all shadow-sm";
+        if (walkBtn?.firstElementChild) walkBtn.firstElementChild.className = "w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shrink-0";
+        if (fieldBtn) fieldBtn.className = "p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 flex items-center gap-3 text-left transition-all";
+        if (fieldBtn?.firstElementChild) fieldBtn.firstElementChild.className = "w-10 h-10 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-base shrink-0";
+        if (extraBox) extraBox.classList.add("hidden");
+    } else {
+        if (fieldBtn) fieldBtn.className = "p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-indigo-950 flex items-center gap-3 text-left transition-all shadow-sm";
+        if (fieldBtn?.firstElementChild) fieldBtn.firstElementChild.className = "w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-base shrink-0";
+        if (walkBtn) walkBtn.className = "p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 flex items-center gap-3 text-left transition-all";
+        if (walkBtn?.firstElementChild) walkBtn.firstElementChild.className = "w-10 h-10 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-base shrink-0";
+        if (extraBox) extraBox.classList.remove("hidden");
+    }
+};
+
+window.handleInqPhotoFile = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    inqPendingPhotoBase64 = await compressInqPhotoFile(file, 420, 0.78);
+    const box = document.getElementById("inq-photo-preview-box");
+    const img = document.getElementById("inq-photo-preview-img");
+    if (box && img) {
+        img.src = inqPendingPhotoBase64;
+        box.classList.remove("hidden");
+    }
+};
+
+window.clearInqPhoto = () => {
+    inqPendingPhotoBase64 = "";
+    const fileEl = document.getElementById("inq-photo-file");
+    if (fileEl) fileEl.value = "";
+    document.getElementById("inq-photo-preview-box")?.classList.add("hidden");
+};
+
+window.resetInquiryForm = () => {
+    document.getElementById("inq-editing-id").value = "";
+    document.getElementById("inq-date").value = getInqLocalDate();
+    document.getElementById("inq-student-name").value = "";
+    document.getElementById("inq-class").value = "";
+    document.getElementById("inq-gender").value = "MALE";
+    document.getElementById("inq-dob").value = "";
+    document.getElementById("inq-category").value = "GENERAL";
+    document.getElementById("inq-prev-school").value = "";
+    document.getElementById("inq-father-name").value = "";
+    document.getElementById("inq-father-occ").value = "";
+    document.getElementById("inq-mother-name").value = "";
+    document.getElementById("inq-mother-occ").value = "";
+    document.getElementById("inq-mobile").value = "";
+    document.getElementById("inq-alt-mobile").value = "";
+    document.getElementById("inq-address").value = "";
+    document.getElementById("inq-staff-name").value = "";
+    document.getElementById("inq-landmark").value = "";
+    document.getElementById("inq-status").value = "PENDING";
+    document.getElementById("inq-remarks").value = "";
+    window.clearInqPhoto();
+    window.setInquirySource("WALK-IN");
+
+    const modeBadge = document.getElementById("inq-form-mode-badge");
+    if (modeBadge) {
+        modeBadge.innerText = "New Inquiry";
+        modeBadge.className = "bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase";
+    }
+    const saveBtn = document.getElementById("btn-save-inquiry");
+    if (saveBtn) saveBtn.innerHTML = `<i class="fas fa-save mr-1.5"></i> Save Inquiry Record`;
+};
+
+window.saveSchoolInquiry = async () => {
+    const editingId = (document.getElementById("inq-editing-id")?.value || "").trim();
+    const inquirySource = (document.getElementById("inq-source-input")?.value || "WALK-IN").toUpperCase();
+    const inquiryDate = (document.getElementById("inq-date")?.value || getInqLocalDate()).trim();
+    const studentName = (document.getElementById("inq-student-name")?.value || "").trim().toUpperCase();
+    const admissionClass = (document.getElementById("inq-class")?.value || "").trim().toUpperCase();
+    const fatherName = (document.getElementById("inq-father-name")?.value || "").trim().toUpperCase();
+    const mobile = (document.getElementById("inq-mobile")?.value || "").replace(/\D/g, "");
+    const address = (document.getElementById("inq-address")?.value || "").trim();
+    const staffNameInput = (document.getElementById("inq-staff-name")?.value || "").trim().toUpperCase();
+
+    if (!studentName || !admissionClass || !fatherName || mobile.length < 10 || !address) {
+        alert("Please fill Student Name, Class, Father's Name, 10-digit Mobile Number, and Full Address!");
+        return;
+    }
+    if (inquirySource === "FIELD VISIT" && !staffNameInput) {
+        alert("Field Visit ke liye 'Visited By (Staff Name)' bharna zaroori hai!");
+        return;
+    }
+
+    const btn = document.getElementById("btn-save-inquiry");
+    const oldHtml = btn.innerHTML;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-1.5"></i> SAVING INQUIRY...`;
+    btn.disabled = true;
+
+    try {
+        const { db, auth, doc, getDoc, setDoc } = await getNvsFb();
+        const user = auth?.currentUser;
+        const recordedBy = user?.displayName || user?.email || "Staff";
+
+        let docId = editingId;
+        if (!docId) {
+            const yr = inquiryDate.slice(0, 4) || "2026";
+            for (let attempt = 0; attempt < 4; attempt++) {
+                const candidateId = `INQ-${yr}-${Math.floor(10000 + Math.random() * 90000)}`;
+                const existsSnap = await getDoc(doc(db, "school_inquiries", candidateId));
+                if (!existsSnap.exists()) {
+                    docId = candidateId;
+                    break;
+                }
+            }
+            if (!docId) docId = `INQ-${yr}-${Date.now().toString().slice(-6)}`;
+        }
+
+        const payload = {
+            inquiryId: docId,
+            inquirySource,
+            inquiryDate,
+            studentName,
+            admissionClass,
+            gender: (document.getElementById("inq-gender")?.value || "MALE").toUpperCase(),
+            dob: (document.getElementById("inq-dob")?.value || "").trim(),
+            category: (document.getElementById("inq-category")?.value || "GENERAL").toUpperCase(),
+            prevSchool: (document.getElementById("inq-prev-school")?.value || "").trim().toUpperCase(),
+            fatherName,
+            fatherOcc: (document.getElementById("inq-father-occ")?.value || "").trim().toUpperCase(),
+            motherName: (document.getElementById("inq-mother-name")?.value || "").trim().toUpperCase(),
+            motherOcc: (document.getElementById("inq-mother-occ")?.value || "").trim().toUpperCase(),
+            mobile,
+            altMobile: (document.getElementById("inq-alt-mobile")?.value || "").replace(/\D/g, ""),
+            address,
+            landmark: inquirySource === "FIELD VISIT" ? (document.getElementById("inq-landmark")?.value || "").trim() : "",
+            staffName: inquirySource === "FIELD VISIT" ? staffNameInput : recordedBy.toUpperCase(),
+            status: (document.getElementById("inq-status")?.value || "PENDING").toUpperCase(),
+            remarks: (document.getElementById("inq-remarks")?.value || "").trim(),
+            recordedBy,
+            updatedAtMs: Date.now()
+        };
+
+        if (!editingId) payload.createdAtMs = Date.now();
+        if (inqPendingPhotoBase64) payload.photoUrl = inqPendingPhotoBase64;
+
+        await setDoc(doc(db, "school_inquiries", docId), payload, { merge: true });
+
+        window.resetInquiryForm();
+        alert(editingId
+            ? `✅ Inquiry updated successfully! (${docId})`
+            : `✅ Inquiry saved to database! Reference ID: ${docId}\n(No Admit Card generated.)`
+        );
+    } catch (e) {
+        alert("Failed to save inquiry: " + e.message);
+    } finally {
+        btn.innerHTML = oldHtml;
+        btn.disabled = false;
+    }
+};
+
+window.setInquiryDatePreset = (preset) => {
+    const today = getInqLocalDate();
+    const fromEl = document.getElementById("inq-filter-from");
+    const toEl = document.getElementById("inq-filter-to");
+    if (!fromEl || !toEl) return;
+
+    if (preset === "today") {
+        fromEl.value = today;
+        toEl.value = today;
+    } else if (preset === "yesterday") {
+        const y = addInqDays(today, -1);
+        fromEl.value = y;
+        toEl.value = y;
+    } else if (preset === "last2") {
+        fromEl.value = addInqDays(today, -1);
+        toEl.value = today;
+    } else if (preset === "last7") {
+        fromEl.value = addInqDays(today, -6);
+        toEl.value = today;
+    } else if (preset === "month") {
+        fromEl.value = today.slice(0, 8) + "01";
+        toEl.value = today;
+    } else {
+        fromEl.value = "";
+        toEl.value = "";
+    }
+    window.renderInquiriesList();
+};
+
+function getFilteredInquiries() {
+    const fromDate = (document.getElementById("inq-filter-from")?.value || "").trim();
+    const toDate = (document.getElementById("inq-filter-to")?.value || "").trim();
+    const source = (document.getElementById("inq-filter-source")?.value || "ALL").toUpperCase();
+    const cls = (document.getElementById("inq-filter-class")?.value || "ALL").toUpperCase();
+    const status = (document.getElementById("inq-filter-status")?.value || "ALL").toUpperCase();
+    const q = (document.getElementById("inq-filter-search")?.value || "").trim().toLowerCase();
+
+    return allSchoolInquiries.filter((item) => {
+        const iDate = item.inquiryDate || "";
+        if (fromDate && iDate < fromDate) return false;
+        if (toDate && iDate > toDate) return false;
+        if (source !== "ALL" && (item.inquirySource || "").toUpperCase() !== source) return false;
+        if (cls !== "ALL" && (item.admissionClass || "").toUpperCase() !== cls) return false;
+        if (status !== "ALL" && (item.status || "PENDING").toUpperCase() !== status) return false;
+        if (q) {
+            const hay = [
+                item.inquiryId, item.studentName, item.fatherName, item.motherName,
+                item.mobile, item.altMobile, item.address, item.landmark,
+                item.staffName, item.recordedBy, item.remarks
+            ].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+}
+
+function getInqDateRangeText() {
+    const fromDate = (document.getElementById("inq-filter-from")?.value || "").trim();
+    const toDate = (document.getElementById("inq-filter-to")?.value || "").trim();
+    if (fromDate && toDate) {
+        return fromDate === toDate
+            ? `Date: ${formatInqDate(fromDate)}`
+            : `From: ${formatInqDate(fromDate)} To: ${formatInqDate(toDate)}`;
+    }
+    if (fromDate) return `From: ${formatInqDate(fromDate)} Onwards`;
+    if (toDate) return `Upto: ${formatInqDate(toDate)}`;
+    return "All Dates";
+}
+
+function getInqStatusBadgeClass(status) {
+    const s = (status || "PENDING").toUpperCase();
+    if (s === "ADMITTED") return "bg-emerald-100 text-emerald-800 border-emerald-300";
+    if (s === "FOLLOW-UP") return "bg-amber-100 text-amber-900 border-amber-300";
+    if (s === "NOT INTERESTED") return "bg-red-100 text-red-700 border-red-200";
+    return "bg-slate-100 text-slate-700 border-slate-300";
+}
+
+window.renderInquiriesList = () => {
+    const container = document.getElementById("inq-candidates-list");
+    if (!container) return;
+
+    const todayStr = getInqLocalDate();
+    const filtered = getFilteredInquiries();
+    const fieldCount = filtered.filter(x => x.inquirySource === "FIELD VISIT").length;
+    const walkinCount = filtered.filter(x => x.inquirySource !== "FIELD VISIT").length;
+    const todayTotal = allSchoolInquiries.filter(x => x.inquiryDate === todayStr).length;
+
+    const setEl = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+    setEl("inq-stat-total", filtered.length);
+    setEl("inq-stat-field", fieldCount);
+    setEl("inq-stat-walkin", walkinCount);
+    setEl("inq-stat-today", todayTotal);
+    setEl("inq-range-summary-label", `Showing: ${getInqDateRangeText()} (${filtered.length})`);
+
+    if (filtered.length === 0) {
+        container.innerHTML = `
+            <div class="text-center py-10 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                <i class="fas fa-folder-open text-3xl text-slate-400 mb-2"></i>
+                <p class="text-xs font-black text-slate-600 uppercase">No Inquiries Found</p>
+                <p class="text-[10px] font-bold text-slate-400 mt-1">Change date range or filters, or add a new record from Inquiry Form.</p>
+            </div>`;
+        return;
+    }
+
+    const rowsHtml = filtered.map((item, idx) => {
+        const isField = item.inquirySource === "FIELD VISIT";
+        const srcBadge = isField
+            ? `<span class="bg-indigo-100 text-indigo-800 border border-indigo-200 px-2 py-0.5 rounded-full text-[8px] font-black uppercase whitespace-nowrap">Field Visit</span>`
+            : `<span class="bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full text-[8px] font-black uppercase whitespace-nowrap">Walk-In</span>`;
+        const st = (item.status || "PENDING").toUpperCase();
+
+        return `
+        <tr class="border-b border-slate-100 hover:bg-slate-50/80 transition-colors">
+            <td class="py-2.5 px-2 text-[10px] font-black text-slate-500">${idx + 1}</td>
+            <td class="py-2.5 px-2">
+                <span class="font-mono text-[9px] font-black text-slate-800 block">${escInqHtml(item.inquiryId || item.id)}</span>
+                <span class="text-[9px] font-bold text-slate-500">${formatInqDate(item.inquiryDate)}</span>
+            </td>
+            <td class="py-2.5 px-2">${srcBadge}</td>
+            <td class="py-2.5 px-2">
+                <b class="text-[11px] text-slate-900 uppercase block leading-tight">${escInqHtml(item.studentName)}</b>
+                <span class="text-[9px] font-bold text-slate-500">${escInqHtml(item.admissionClass)} • ${escInqHtml(item.gender || "")}</span>
+            </td>
+            <td class="py-2.5 px-2 text-[10px]">
+                <b class="text-slate-800 uppercase block">${escInqHtml(item.fatherName)}</b>
+                <span class="text-[9px] text-slate-500 uppercase">${escInqHtml(item.motherName || "-")}</span>
+            </td>
+            <td class="py-2.5 px-2">
+                <div class="flex items-center gap-1.5">
+                    <a href="tel:+91${escInqHtml(item.mobile)}" class="text-[10px] font-black text-blue-900 hover:underline">${escInqHtml(item.mobile)}</a>
+                    <a href="https://wa.me/91${escInqHtml(item.mobile)}" target="_blank" title="WhatsApp" class="text-emerald-600 text-xs"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </td>
+            <td class="py-2.5 px-2 max-w-[180px]">
+                <p class="text-[9px] font-semibold text-slate-600 truncate">${escInqHtml(item.address)}</p>
+                <span class="text-[8px] font-black text-indigo-700 uppercase block truncate">${isField ? "By: " + escInqHtml(item.staffName || "-") : "Recorded: " + escInqHtml(item.recordedBy || "-")}</span>
+            </td>
+            <td class="py-2.5 px-2">
+                <span class="border px-2 py-0.5 rounded-full text-[8px] font-black uppercase whitespace-nowrap ${getInqStatusBadgeClass(st)}">${escInqHtml(st)}</span>
+            </td>
+            <td class="py-2.5 px-2">
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="window.viewInquiryDetails('${escInqHtml(item.id)}')" title="View Details" class="w-7 h-7 rounded-lg bg-cyan-50 hover:bg-cyan-600 text-cyan-700 hover:text-white border border-cyan-200 text-[10px]"><i class="fas fa-eye"></i></button>
+                    <button type="button" onclick="window.editInquiryEntry('${escInqHtml(item.id)}')" title="Edit" class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-600 text-amber-700 hover:text-white border border-amber-200 text-[10px]"><i class="fas fa-edit"></i></button>
+                    <button type="button" onclick="window.deleteInquiryEntry('${escInqHtml(item.id)}')" title="Delete" class="w-7 h-7 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 text-[10px]"><i class="fas fa-trash"></i></button>
+                </div>
+            </td>
+        </tr>`;
+    }).join("");
+
+    container.innerHTML = `
+        <table class="w-full min-w-[840px] border-collapse text-left">
+            <thead>
+                <tr class="bg-slate-900 text-white text-[9px] font-black uppercase tracking-wider">
+                    <th class="py-2.5 px-2 rounded-tl-xl">#</th>
+                    <th class="py-2.5 px-2">ID / Date</th>
+                    <th class="py-2.5 px-2">Mode</th>
+                    <th class="py-2.5 px-2">Student / Class</th>
+                    <th class="py-2.5 px-2">Father / Mother</th>
+                    <th class="py-2.5 px-2">Mobile</th>
+                    <th class="py-2.5 px-2">Address / Staff</th>
+                    <th class="py-2.5 px-2">Status</th>
+                    <th class="py-2.5 px-2 rounded-tr-xl">Actions</th>
+                </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+        </table>`;
+};
+
+window.viewInquiryDetails = (docId) => {
+    const item = allSchoolInquiries.find(x => x.id === docId);
+    if (!item) return;
+
+    const isField = item.inquirySource === "FIELD VISIT";
+    const body = document.getElementById("inq-detail-body");
+    body.innerHTML = `
+        <div class="pr-8 mb-3 border-b border-slate-200 pb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-[8px] font-black uppercase ${isField ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900'}">${escInqHtml(item.inquirySource)}</span>
+            <h3 class="text-base font-black text-slate-900 uppercase mt-1">${escInqHtml(item.studentName)}</h3>
+            <p class="text-[10px] font-bold text-slate-500">ID: <b class="font-mono text-slate-800">${escInqHtml(item.inquiryId || item.id)}</b> &bull; Date: ${formatInqDate(item.inquiryDate)}</p>
+        </div>
+
+        ${item.photoUrl ? `<div class="mb-3 flex justify-center"><img src="${item.photoUrl}" class="w-24 h-28 rounded-xl object-cover border-2 border-teal-700 shadow"></div>` : ''}
+
+        <div class="grid grid-cols-2 gap-2 text-[10px] bg-slate-50 p-3 rounded-2xl border border-slate-200 mb-3">
+            <p><b>Class:</b> ${escInqHtml(item.admissionClass)}</p>
+            <p><b>Gender:</b> ${escInqHtml(item.gender || '-')}</p>
+            <p><b>DOB:</b> ${formatInqDate(item.dob)}</p>
+            <p><b>Category:</b> ${escInqHtml(item.category || '-')}</p>
+            <p class="col-span-2"><b>Previous School:</b> ${escInqHtml(item.prevSchool || '-')}</p>
+            <p><b>Father:</b> ${escInqHtml(item.fatherName)}</p>
+            <p><b>Occupation:</b> ${escInqHtml(item.fatherOcc || '-')}</p>
+            <p><b>Mother:</b> ${escInqHtml(item.motherName || '-')}</p>
+            <p><b>Occupation:</b> ${escInqHtml(item.motherOcc || '-')}</p>
+            <p><b>Mobile:</b> ${escInqHtml(item.mobile)}</p>
+            <p><b>Alt Mobile:</b> ${escInqHtml(item.altMobile || '-')}</p>
+            <p class="col-span-2"><b>Address:</b> ${escInqHtml(item.address)}</p>
+            ${isField ? `<p class="col-span-2"><b>Landmark:</b> ${escInqHtml(item.landmark || '-')}</p>` : ''}
+            <p class="col-span-2"><b>${isField ? 'Visited By (Staff)' : 'Recorded By'}:</b> ${escInqHtml(isField ? item.staffName : item.recordedBy)}</p>
+            <p class="col-span-2"><b>Remarks:</b> ${escInqHtml(item.remarks || '-')}</p>
+        </div>
+
+        <div class="mb-3">
+            <label class="text-[9px] font-black text-slate-500 uppercase block mb-1">Quick Update Status</label>
+            <div class="flex gap-2">
+                <select id="inq-quick-status-sel" class="publisher-input !mb-0 flex-1 text-[10px] font-black uppercase bg-white">
+                    ${["PENDING", "FOLLOW-UP", "ADMITTED", "NOT INTERESTED"].map(st =>
+                        `<option value="${st}" ${(item.status || "PENDING").toUpperCase() === st ? "selected" : ""}>${st}</option>`
+                    ).join("")}
+                </select>
+                <button type="button" onclick="window.quickUpdateInquiryStatus('${escInqHtml(item.id)}')" class="bg-teal-700 hover:bg-teal-800 text-white px-4 rounded-xl text-[10px] font-black uppercase">Update</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+            <a href="tel:+91${escInqHtml(item.mobile)}" class="bg-blue-950 text-white py-2.5 rounded-xl text-[10px] font-black uppercase text-center"><i class="fas fa-phone-alt mr-1"></i> Call Parent</a>
+            <a href="https://wa.me/91${escInqHtml(item.mobile)}" target="_blank" class="bg-emerald-600 text-white py-2.5 rounded-xl text-[10px] font-black uppercase text-center"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a>
+        </div>`;
+
+    document.getElementById("inq-detail-modal").style.display = "flex";
+};
+
+window.quickUpdateInquiryStatus = async (docId) => {
+    const newStatus = document.getElementById("inq-quick-status-sel")?.value || "PENDING";
+    try {
+        const { db, doc, setDoc } = await getNvsFb();
+        await setDoc(doc(db, "school_inquiries", docId), { status: newStatus, updatedAtMs: Date.now() }, { merge: true });
+        document.getElementById("inq-detail-modal").style.display = "none";
+        alert(`✅ Status updated to ${newStatus}`);
+    } catch (e) {
+        alert("Failed to update status: " + e.message);
+    }
+};
+
+window.editInquiryEntry = (docId) => {
+    const item = allSchoolInquiries.find(x => x.id === docId);
+    if (!item) return;
+
+    document.getElementById("inq-editing-id").value = item.id;
+    document.getElementById("inq-date").value = item.inquiryDate || getInqLocalDate();
+    document.getElementById("inq-student-name").value = item.studentName || "";
+    document.getElementById("inq-class").value = item.admissionClass || "";
+    document.getElementById("inq-gender").value = item.gender || "MALE";
+    document.getElementById("inq-dob").value = item.dob || "";
+    document.getElementById("inq-category").value = item.category || "GENERAL";
+    document.getElementById("inq-prev-school").value = item.prevSchool || "";
+    document.getElementById("inq-father-name").value = item.fatherName || "";
+    document.getElementById("inq-father-occ").value = item.fatherOcc || "";
+    document.getElementById("inq-mother-name").value = item.motherName || "";
+    document.getElementById("inq-mother-occ").value = item.motherOcc || "";
+    document.getElementById("inq-mobile").value = item.mobile || "";
+    document.getElementById("inq-alt-mobile").value = item.altMobile || "";
+    document.getElementById("inq-address").value = item.address || "";
+    document.getElementById("inq-staff-name").value = item.staffName || "";
+    document.getElementById("inq-landmark").value = item.landmark || "";
+    document.getElementById("inq-status").value = item.status || "PENDING";
+    document.getElementById("inq-remarks").value = item.remarks || "";
+
+    window.setInquirySource(item.inquirySource || "WALK-IN");
+
+    if (item.photoUrl) {
+        inqPendingPhotoBase64 = item.photoUrl;
+        document.getElementById("inq-photo-preview-img").src = item.photoUrl;
+        document.getElementById("inq-photo-preview-box")?.classList.remove("hidden");
+    } else {
+        window.clearInqPhoto();
+    }
+
+    const modeBadge = document.getElementById("inq-form-mode-badge");
+    if (modeBadge) {
+        modeBadge.innerText = `Editing: ${item.inquiryId || item.id}`;
+        modeBadge.className = "bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase";
+    }
+    const saveBtn = document.getElementById("btn-save-inquiry");
+    if (saveBtn) saveBtn.innerHTML = `<i class="fas fa-check-circle mr-1.5"></i> Update Inquiry Record`;
+
+    showAdminSection("inq-register");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.deleteInquiryEntry = async (docId) => {
+    if (!confirm(`Delete inquiry record "${docId}" permanently?`)) return;
+    try {
+        const { db, doc, deleteDoc } = await getNvsFb();
+        await deleteDoc(doc(db, "school_inquiries", docId));
+    } catch (e) {
+        alert("Failed to delete inquiry: " + e.message);
+    }
+};
+
+// =========================================================
+// LEDGER BUILDER: PRINT, MULTI-PAGE PDF & EXCEL CSV
+// =========================================================
+function buildInquiryLedgerPageHtml(rows, startIndex, pageNum, totalPages, fullList) {
+    const fieldCnt = fullList.filter(x => x.inquirySource === "FIELD VISIT").length;
+    const walkinCnt = fullList.filter(x => x.inquirySource !== "FIELD VISIT").length;
+    const admittedCnt = fullList.filter(x => (x.status || "").toUpperCase() === "ADMITTED").length;
+    const srcFilter = document.getElementById("inq-filter-source")?.value || "ALL";
+
+    const rowsHtml = rows.map((item, i) => `
+        <tr>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;text-align:center;">${startIndex + i + 1}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;font-family:monospace;font-size:9px;white-space:nowrap;"><b>${escInqHtml(item.inquiryId || item.id)}</b><br><span style="color:#475569;">${formatInqDate(item.inquiryDate)}</span></td>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;text-align:center;font-weight:bold;color:${item.inquirySource === 'FIELD VISIT' ? '#3730a3' : '#065f46'};white-space:nowrap;">${escInqHtml(item.inquirySource)}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;"><b>${escInqHtml(item.studentName)}</b><br><span style="color:#475569;font-size:9px;">${escInqHtml(item.admissionClass)} | ${escInqHtml(item.gender || '')} | DOB: ${formatInqDate(item.dob)}</span></td>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;"><b>F:</b> ${escInqHtml(item.fatherName)}<br><b>M:</b> ${escInqHtml(item.motherName || '-')}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;white-space:nowrap;"><b>${escInqHtml(item.mobile)}</b>${item.altMobile ? `<br><span style="color:#64748b;font-size:9px;">${escInqHtml(item.altMobile)}</span>` : ''}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;font-size:9.5px;">${escInqHtml(item.address)}${item.landmark ? ` (${escInqHtml(item.landmark)})` : ''}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;font-size:9.5px;"><b>${escInqHtml(item.inquirySource === 'FIELD VISIT' ? item.staffName : item.recordedBy || '-')}</b>${item.remarks ? `<br><span style="color:#475569;">${escInqHtml(item.remarks)}</span>` : ''}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 5px;text-align:center;font-weight:bold;font-size:9px;">${escInqHtml((item.status || 'PENDING').toUpperCase())}</td>
+        </tr>`).join("");
+
+    return `
+    <div style="padding:20px 24px;background:#ffffff;color:#0f172a;font-family:Arial,sans-serif;box-sizing:border-box;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #071952;padding-bottom:10px;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <img src="https://i.postimg.cc/hjTFV5Hk/Screenshot-2026-0526-080731.png" style="width:52px;height:52px;object-fit:contain;">
+                <div>
+                    <h1 style="margin:0;font-size:20px;color:#071952;letter-spacing:0.5px;">TLSM WORLD SCHOOL</h1>
+                    <p style="margin:2px 0;font-size:10px;color:#334155;">Ganga Tola, Bihiya Road, Piro, Bhojpur (Bihar) - 802207 | Affiliation No.: 331251 | School Code: 67074</p>
+                </div>
+            </div>
+            <div style="text-align:right;">
+                <div style="background:#071952;color:#fde047;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:bold;text-transform:uppercase;">Admission Inquiry Ledger</div>
+                <p style="margin:4px 0 0;font-size:10px;color:#334155;"><b>${escInqHtml(getInqDateRangeText())}</b> &nbsp;|&nbsp; Mode: <b>${escInqHtml(srcFilter)}</b></p>
+                <p style="margin:2px 0 0;font-size:9px;color:#64748b;">Page ${pageNum} of ${totalPages} &nbsp;|&nbsp; Printed: ${formatInqDate(getInqLocalDate())}</p>
+            </div>
+        </div>
+
+        ${pageNum === 1 ? `
+        <div style="display:flex;gap:10px;margin-bottom:12px;font-size:10px;">
+            <div style="flex:1;background:#f1f5f9;border:1px solid #cbd5e1;padding:6px 10px;border-radius:6px;"><b>Total Inquiries:</b> ${fullList.length}</div>
+            <div style="flex:1;background:#eef2ff;border:1px solid #c7d2fe;padding:6px 10px;border-radius:6px;"><b>Field Visit:</b> ${fieldCnt}</div>
+            <div style="flex:1;background:#ecfdf5;border:1px solid #a7f3d0;padding:6px 10px;border-radius:6px;"><b>Walk-In:</b> ${walkinCnt}</div>
+            <div style="flex:1;background:#fffbeb;border:1px solid #fde68a;padding:6px 10px;border-radius:6px;"><b>Admitted:</b> ${admittedCnt}</div>
+        </div>` : ''}
+
+        <table style="width:100%;border-collapse:collapse;font-size:10px;">
+            <thead>
+                <tr style="background:#0f172a;color:#ffffff;text-transform:uppercase;font-size:9px;">
+                    <th style="border:1px solid #0f172a;padding:7px 4px;width:28px;">#</th>
+                    <th style="border:1px solid #0f172a;padding:7px 5px;width:92px;">ID / Date</th>
+                    <th style="border:1px solid #0f172a;padding:7px 5px;width:72px;">Mode</th>
+                    <th style="border:1px solid #0f172a;padding:7px 5px;">Student / Class</th>
+                    <th style="border:1px solid #0f172a;padding:7px 5px;">Parents</th>
+                    <th style="border:1px solid #0f172a;padding:7px 5px;width:85px;">Mobile</th>
+                    <th style="border:1px solid #0f172a;padding:7px 5px;">Address / Landmark</th>
+                    <th style="border:1px solid #0f172a;padding:7px 5px;">Staff / Remarks</th>
+                    <th style="border:1px solid #0f172a;padding:7px 5px;width:68px;">Status</th>
+                </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+        </table>
+
+        ${pageNum === totalPages ? `
+        <div style="display:flex;justify-content:space-between;margin-top:34px;font-size:10px;color:#334155;">
+            <div style="border-top:1px solid #64748b;padding-top:4px;width:180px;text-align:center;"><b>Prepared By / Reception</b></div>
+            <div style="border-top:1px solid #64748b;padding-top:4px;width:180px;text-align:center;"><b>Admission In-Charge</b></div>
+            <div style="border-top:1px solid #64748b;padding-top:4px;width:180px;text-align:center;"><b>Principal Signature</b></div>
+        </div>` : ''}
+
+        <div style="margin-top:12px;border-top:1px solid #e2e8f0;padding-top:6px;display:flex;justify-content:space-between;font-size:8.5px;color:#64748b;">
+            <span>TLSM World School Digital ERP &bull; Helpline: 9661651050</span>
+            <span>Powered by AARAV ED-TECH</span>
+        </div>
+    </div>`;
+}
+
+window.downloadInquiryLedgerPDF = async () => {
+    const filtered = getFilteredInquiries();
+    if (filtered.length === 0) {
+        alert("Is date range me koi inquiry record nahi hai!");
+        return;
+    }
+
+    const btn = document.getElementById("btn-inq-pdf-ledger");
+    const oldHtml = btn.innerHTML;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Generating PDF...`;
+    btn.disabled = true;
+
+    try {
+        const sandbox = document.getElementById("inq-ledger-pdf-sandbox");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("l", "mm", "a4");
+        const ROWS_PER_PAGE = 14;
+        const totalPages = Math.ceil(filtered.length / ROWS_PER_PAGE);
+
+        for (let p = 0; p < totalPages; p++) {
+            const slice = filtered.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
+            sandbox.innerHTML = buildInquiryLedgerPageHtml(slice, p * ROWS_PER_PAGE, p + 1, totalPages, filtered);
+            await new Promise(r => setTimeout(r, 80));
+
+            const canvas = await html2canvas(sandbox.firstElementChild, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: "#ffffff"
+            });
+            const imgData = canvas.toDataURL("image/jpeg", 0.92);
+            const pageW = 285;
+            let imgH = (canvas.height * pageW) / canvas.width;
+            let finalW = pageW;
+            if (imgH > 198) {
+                const ratio = 198 / imgH;
+                imgH = 198;
+                finalW = pageW * ratio;
+            }
+            if (p > 0) pdf.addPage();
+            pdf.addImage(imgData, "JPEG", (297 - finalW) / 2, 6, finalW, imgH);
+        }
+
+        sandbox.innerHTML = "";
+        const fLbl = document.getElementById("inq-filter-from")?.value || "ALL";
+        const tLbl = document.getElementById("inq-filter-to")?.value || "ALL";
+        pdf.save(`TLSM_Inquiry_Ledger_${fLbl}_to_${tLbl}.pdf`);
+    } catch (e) {
+        alert("PDF export failed: " + e.message);
+    } finally {
+        btn.innerHTML = oldHtml;
+        btn.disabled = false;
+    }
+};
+
+window.printInquiryLedger = () => {
+    const filtered = getFilteredInquiries();
+    if (filtered.length === 0) {
+        alert("Is date range me koi inquiry record nahi hai!");
+        return;
+    }
+
+    const htmlBody = buildInquiryLedgerPageHtml(filtered, 0, 1, 1, filtered);
+    const win = window.open("", "_blank");
+    if (!win) {
+        alert("Popup blocked! Please allow popups or use 'Download PDF Ledger'.");
+        return;
+    }
+    win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="utf-8">
+            <title>TLSM Inquiry Ledger - ${escInqHtml(getInqDateRangeText())}</title>
+            <style>
+                @page { size: A4 landscape; margin: 8mm; }
+                body { margin: 0; background: #fff; }
+                tr { page-break-inside: avoid; }
+                thead { display: table-header-group; }
+            </style>
+        </head>
+        <body>${htmlBody}</body>
+        </html>
+    `);
+    win.document.close();
+    win.focus();
+    setTimeout(() => { win.print(); }, 400);
+};
+
+window.downloadInquiryLedgerCSV = () => {
+    const filtered = getFilteredInquiries();
+    if (filtered.length === 0) {
+        alert("Is date range me koi inquiry record nahi hai!");
+        return;
+    }
+
+    const csvCell = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+    const headers = [
+        "Inquiry ID", "Date", "Mode", "Status", "Student Name", "Gender", "DOB",
+        "Class", "Category", "Previous School", "Father Name", "Father Occupation",
+        "Mother Name", "Mother Occupation", "Mobile", "Alt Mobile", "Address",
+        "Landmark", "Staff / Visited By", "Remarks", "Recorded By"
+    ];
+
+    const lines = [headers.map(csvCell).join(",")];
+    filtered.forEach((item) => {
+        lines.push([
+            item.inquiryId || item.id,
+            item.inquiryDate || "",
+            item.inquirySource || "",
+            item.status || "PENDING",
+            item.studentName || "",
+            item.gender || "",
+            item.dob || "",
+            item.admissionClass || "",
+            item.category || "",
+            item.prevSchool || "",
+            item.fatherName || "",
+            item.fatherOcc || "",
+            item.motherName || "",
+            item.motherOcc || "",
+            item.mobile || "",
+            item.altMobile || "",
+            item.address || "",
+            item.landmark || "",
+            item.staffName || "",
+            item.remarks || "",
+            item.recordedBy || ""
+        ].map(csvCell).join(","));
+    });
+
+    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const fLbl = document.getElementById("inq-filter-from")?.value || "ALL";
+    const tLbl = document.getElementById("inq-filter-to")?.value || "ALL";
+    a.href = url;
+    a.download = `TLSM_Inquiry_Ledger_${fLbl}_to_${tLbl}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
 };
 
 
