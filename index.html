@@ -2069,6 +2069,10 @@
                 <label class="flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer border border-amber-200 bg-amber-50 p-1.5 rounded-lg"><input type="checkbox" value="nvs-verification" class="subadmin-perm-cb w-4 h-4 accent-amber-600"> NAVRATNA: CANDIDATE VERIFICATION</label>
                 <label class="flex items-center gap-2 text-xs font-bold text-teal-900 cursor-pointer border border-teal-200 bg-teal-50 p-1.5 rounded-lg"><input type="checkbox" value="exam-controller" class="subadmin-perm-cb w-4 h-4 accent-teal-600"> NAVRATNA: EXAM CONTROLLER</label>
                 <label class="flex items-center gap-2 text-xs font-bold text-rose-900 cursor-pointer border border-rose-200 bg-rose-50 p-1.5 rounded-lg"><input type="checkbox" value="principal-desk" class="subadmin-perm-cb w-4 h-4 accent-rose-600"> NAVRATNA: PRINCIPAL DESK</label>
+                
+                                <label class="flex items-center gap-2 text-xs font-bold text-teal-900 cursor-pointer border border-teal-200 bg-teal-50 p-1.5 rounded-lg"><input type="checkbox" value="inq-register" class="subadmin-perm-cb w-4 h-4 accent-teal-600"> NAVRATNA: INQUIRY FORM</label>
+                <label class="flex items-center gap-2 text-xs font-bold text-cyan-900 cursor-pointer border border-cyan-200 bg-cyan-50 p-1.5 rounded-lg"><input type="checkbox" value="inq-list" class="subadmin-perm-cb w-4 h-4 accent-cyan-600"> NAVRATNA: INQUIRED CANDIDATES</label>
+
 
                 <label class="flex items-center gap-2 text-xs font-bold text-emerald-900 cursor-pointer border border-emerald-200 bg-emerald-50 p-1.5 rounded-lg sm:col-span-2"><input type="checkbox" value="assignments" class="subadmin-perm-cb w-4 h-4 accent-emerald-600"> ASSIGNMENTS (STANDALONE)</label>
             </div>
@@ -2410,18 +2414,10 @@
                 </div>
             </div>
 
-            <!-- STATUS, REMARKS & OPTIONAL PHOTO -->
+                     <!-- REMARKS & OPTIONAL PHOTO (STATUS AUTO-SET IN BACKGROUND) -->
+            <input type="hidden" id="inq-status" value="PENDING">
             <div class="border-t border-slate-200 pt-3 mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-4">
-                <div>
-                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Inquiry Status</label>
-                    <select id="inq-status" class="publisher-input !mb-0 font-black uppercase bg-white">
-                        <option value="PENDING">PENDING</option>
-                        <option value="FOLLOW-UP">FOLLOW-UP</option>
-                        <option value="ADMITTED">ADMITTED</option>
-                        <option value="NOT INTERESTED">NOT INTERESTED</option>
-                    </select>
-                </div>
-                <div class="sm:col-span-1 md:col-span-2">
+                <div class="sm:col-span-2 md:col-span-3">
                     <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Follow-Up Remarks / Notes</label>
                     <input type="text" id="inq-remarks" class="publisher-input !mb-0 font-bold" placeholder="e.g. Wants school bus from Piro; call after 2 days">
                 </div>
@@ -2435,6 +2431,12 @@
                     </div>
                 </div>
             </div>
+
+                <div class="sm:col-span-1 md:col-span-2">
+                    <label class="text-[9px] font-black text-slate-600 uppercase ml-1">Follow-Up Remarks / Notes</label>
+                    <input type="text" id="inq-remarks" class="publisher-input !mb-0 font-bold" placeholder="e.g. Wants school bus from Piro; call after 2 days">
+                </div>
+               
 
             <div class="flex flex-col sm:flex-row gap-2">
                 <button type="button" id="btn-save-inquiry" onclick="window.saveSchoolInquiry()" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white py-3.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-lg transition-all">
@@ -15352,6 +15354,43 @@ window.downloadInquiryLedgerCSV = () => {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 };
+
+// =====================================================================
+// FIX: KEEP ALL ADMIN / NAVRATNA SUB-TABS STRICTLY INSIDE #tab-admin
+// =====================================================================
+(function fixEscapedAdminSections() {
+    const repairDom = () => {
+        const tabAdmin = document.getElementById("tab-admin");
+        if (!tabAdmin) return;
+
+        const targetIds = [
+            "sec-nvs-register", "sec-nvs-registered", "sec-nvs-verification",
+            "sec-exam-controller", "sec-principal-desk",
+            "sec-inq-register", "sec-inq-list",
+            "sec-login-mgmt", "sec-gallery-mgmt",
+            "sec-wall-of-fame-mgmt", "sec-campus-mgmt"
+        ];
+
+        const sections = new Set(document.querySelectorAll(".admin-section"));
+        targetIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) sections.add(el);
+        });
+
+        sections.forEach((sec) => {
+            if (!tabAdmin.contains(sec)) {
+                tabAdmin.appendChild(sec);
+            }
+        });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", repairDom);
+    } else {
+        repairDom();
+    }
+    setTimeout(repairDom, 400);
+})();
 
 
 </script>
